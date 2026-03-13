@@ -1,0 +1,4104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يومي مع الله - روتيني اليومي المتكامل</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<meta charset="UTF-8">
+  <!-- الكود التالي هو الأهم -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقعك الكبير</title>
+
+<style>
+
+
+
+
+       /* ========== المتغيرات العامة ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Amiri', sans-serif;
+}
+
+:root {
+    --primary-color: #2b4b3b;
+    --primary-light: #3d6b55;
+    --primary-dark: #1d3529;
+    --accent-color: #ffd966;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --text-muted: #666666;
+    --bg-light: #f5f7fa;
+    --bg-card: #ffffff;
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e9f2e9 100%);
+    --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --border-radius: 30px;
+}
+
+[data-theme="night"] {
+    --primary-color: #4a6b5a;
+    --primary-light: #5d7f6d;
+    --primary-dark: #2d4a3a;
+    --accent-color: #ffc107;
+    --text-light: #ffffff;
+    --text-dark: #f0f0f0;
+    --text-muted: #cccccc;
+    --bg-light: #1a1f25;
+    --bg-card: #2d2d2d;
+    --bg-gradient: linear-gradient(135deg, #1a1f25 0%, #2a352a 100%);
+    --shadow: 0 10px 30px rgba(0,0,0,0.5);
+    --shadow-hover: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+body {
+    background: linear-gradient(#002fff, #1b1b1b);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--text-dark);
+    transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* ========== شريط التمرير ========== */
+::-webkit-scrollbar { width: 14px; }
+::-webkit-scrollbar-track { background: var(--bg-light); }
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 7px;
+    border: 3px solid var(--bg-light);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+/* ========== شاشة الانترو ========== */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #0a1f15, #1a3529, #0a1f15);
+    background-size: 400% 400%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: gradientBG 8s ease infinite, hideIntro 5s forwards;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes hideIntro {
+    0%, 80% { opacity: 1; visibility: visible; }
+    100% { opacity: 0; visibility: hidden; }
+}
+
+.intro-content {
+    text-align: center;
+    color: white;
+    animation: contentAppear 2s ease;
+}
+
+@keyframes contentAppear {
+    0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+    50% { opacity: 0.5; transform: scale(1.1) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.intro-title {
+    font-size: 80px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+    animation: titleGlow 2s infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+    50% { text-shadow: 0 0 50px rgba(255,215,0,0.8); }
+}
+
+.intro-subtitle { font-size: 32px; margin-bottom: 30px; opacity: 0.9; font-family: 'Amiri', serif; }
+.intro-quran { font-size: 48px; margin-bottom: 40px; color: #ffd966; font-family: 'Amiri', serif; animation: quranMove 3s infinite; }
+@keyframes quranMove { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+.intro-bismillah { font-size: 60px; color: #ffd966; margin-bottom: 30px; font-family: 'Amiri', serif; animation: bismillahScale 2s infinite; }
+@keyframes bismillahScale { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.intro-ayat { font-size: 28px; color: rgba(255,255,255,0.8); margin-top: 30px; }
+.intro-spinner { width: 60px; height: 60px; border: 5px solid rgba(255,215,0,0.3); border-top-color: #ffd966; border-radius: 50%; margin: 40px auto 0; animation: spin 1s infinite linear; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ========== القائمة الجانبية ========== */
+.menu-toggle {
+    position: fixed; top: 25px; right: 25px; width: 65px; height: 65px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center;
+    cursor: pointer; z-index: 999; box-shadow: 0 5px 25px rgba(43,75,59,0.4);
+    transition: var(--transition); animation: menuPulse 2s infinite; border: 3px solid var(--accent-color);
+}
+@keyframes menuPulse {
+    0% { transform: scale(1); box-shadow: 0 5px 25px rgba(43,75,59,0.4); }
+    50% { transform: scale(1.1); box-shadow: 0 10px 35px rgba(255,217,102,0.6); }
+    100% { transform: scale(1); box-shadow: 0 5px 25px rgba(43,75,59,0.4); }
+}
+.menu-toggle:hover { transform: scale(1.1) rotate(180deg); }
+.menu-toggle i { font-size: 30px; }
+
+.sidebar {
+    position: fixed; right: -350px; top: 0; width: 350px; height: 100vh;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    backdrop-filter: blur(15px); color: white; transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 1000; box-shadow: -5px 0 30px rgba(0,0,0,0.3); border-radius: 40px 0 0 40px;
+    overflow-y: auto; border-left: 3px solid var(--accent-color);
+}
+.sidebar.active { right: 0; }
+
+.sidebar-header {
+    padding: 35px 25px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid var(--accent-color); background: linear-gradient(45deg, var(--primary-dark), var(--primary-color));
+}
+.sidebar-header h2 { font-size: 32px; font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+.sidebar-header h2 span { color: var(--accent-color); display: block; font-size: 20px; font-weight: normal; }
+
+.close-btn {
+    background: rgba(255,255,255,0.15); border: none; color: white; width: 45px; height: 45px;
+    border-radius: 50%; font-size: 22px; cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; justify-content: center; border: 2px solid var(--accent-color);
+}
+.close-btn:hover { background: var(--accent-color); transform: rotate(90deg) scale(1.1); color: var(--primary-dark); }
+
+.nav-links { list-style: none; padding: 25px; }
+.nav-links li { margin: 12px 0; transform: translateX(40px); opacity: 0; animation: slideInRight 0.5s forwards; }
+@keyframes slideInRight { to { transform: translateX(0); opacity: 1; } }
+.nav-links li:nth-child(1) { animation-delay: 0.1s; }
+.nav-links li:nth-child(2) { animation-delay: 0.15s; }
+.nav-links li:nth-child(3) { animation-delay: 0.2s; }
+.nav-links li:nth-child(4) { animation-delay: 0.25s; }
+.nav-links li:nth-child(5) { animation-delay: 0.3s; }
+.nav-links li:nth-child(6) { animation-delay: 0.35s; }
+.nav-links li:nth-child(7) { animation-delay: 0.4s; }
+.nav-links li:nth-child(8) { animation-delay: 0.45s; }
+.nav-links li:nth-child(9) { animation-delay: 0.5s; }
+.nav-links li:nth-child(10) { animation-delay: 0.55s; }
+.nav-links li:nth-child(11) { animation-delay: 0.6s; }
+.nav-links li:nth-child(12) { animation-delay: 0.65s; }
+.nav-links li:nth-child(13) { animation-delay: 0.7s; }
+.nav-links li:nth-child(14) { animation-delay: 0.75s; }
+
+.nav-links li a {
+    color: white; text-decoration: none; font-size: 20px; display: flex; align-items: center;
+    gap: 18px; padding: 16px 22px; border-radius: 20px; transition: var(--transition);
+    position: relative; overflow: hidden; background: rgba(255,255,255,0.05);
+}
+.nav-links li a::before {
+    content: ''; position: absolute; top: 0; right: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: 0.5s;
+}
+.nav-links li a:hover::before { right: 100%; }
+.nav-links li a i { width: 30px; font-size: 24px; transition: var(--transition); color: var(--accent-color); }
+.nav-links li.active a, .nav-links li a:hover {
+    background: rgba(255,215,0,0.15); padding-right: 35px; border-right: 5px solid var(--accent-color);
+}
+.nav-links li a:hover i { transform: rotate(360deg) scale(1.2); }
+
+.sidebar-footer { padding: 25px; text-align: center; border-top: 3px solid var(--accent-color); background: rgba(0,0,0,0.2); }
+.sidebar-footer #userName { color: var(--accent-color); font-weight: bold; font-size: 20px; display: block; margin-top: 5px; }
+
+.social-icons { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+.social-icons a {
+    color: white; width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; transition: var(--transition);
+    border: 2px solid transparent;
+}
+.social-icons a:hover { transform: translateY(-8px) rotate(360deg); background: var(--accent-color); color: var(--primary-dark); border-color: white; }
+
+/* ========== المحتوى الرئيسي ========== */
+.content { margin-right: 0; padding: 30px; transition: 0.5s; min-height: 100vh; }
+.content.shifted { margin-right: 350px; }
+
+.page { display: none; animation: pageFade 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes pageFade {
+    0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.page.active-page { display: block; }
+
+/* ========== عنوان الأقسام ========== */
+.section-title {
+    font-size: 48px; color: var(--primary-color); margin: 60px 0 40px; position: relative;
+    padding-right: 25px; animation: titleFloat 3s infinite; text-align: center;
+}
+[data-theme="night"] .section-title { color: var(--accent-color); }
+@keyframes titleFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.section-title::before {
+    content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 8px; height: 60px; background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+    border-radius: 4px; animation: heightPulse 2s infinite;
+}
+@keyframes heightPulse { 0%,100% { height: 60px; } 50% { height: 80px; } }
+.section-title i { margin: 0 15px; color: var(--accent-color); animation: rotateIcon 4s linear infinite; }
+@keyframes rotateIcon { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ========== الصفحة الرئيسية ========== */
+.hero { min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: space-between; gap: 50px; padding: 40px; position: relative; overflow: hidden; }
+.hero::before {
+    content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,217,102,0.1) 0%, transparent 70%); animation: rotate 20s linear infinite;
+}
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.hero-text { flex: 1; animation: slideFromLeft 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes slideFromLeft {
+    0% { opacity: 0; transform: translateX(-150px) scale(0.8); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ========== الساعة الرقمية ========== */
+.clock-container {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    padding: 35px; border-radius: 40px; margin-bottom: 50px; box-shadow: var(--shadow);
+    text-align: center; position: relative; overflow: hidden; border: 3px solid var(--accent-color);
+    transition: var(--transition);
+}
+.clock-container:hover { transform: translateY(-10px) scale(1.02); box-shadow: var(--shadow-hover); }
+.clock-container::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent); animation: shine 4s infinite;
+}
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+.clock-city { font-size: 26px; margin-bottom: 20px; color: var(--accent-color); display: flex; align-items: center; justify-content: center; gap: 12px; }
+.clock-time { font-size: 72px; font-weight: 800; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); font-family: 'Courier New', monospace; animation: timePulse 1s infinite; }
+@keyframes timePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+.clock-date { font-size: 22px; opacity: 0.9; display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+
+.theme-toggle {
+    position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.2); border: none;
+    color: white; width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+    transition: var(--transition); font-size: 24px; border: 2px solid var(--accent-color);
+}
+.theme-toggle:hover { transform: rotate(180deg) scale(1.1); background: var(--accent-color); color: var(--primary-dark); }
+
+/* ========== العناصر المتحركة ========== */
+.animate-title {
+    font-size: 64px; margin-bottom: 25px; background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: glow 2s ease-in-out infinite;
+}
+[data-theme="night"] .animate-title { background: linear-gradient(45deg, #ffd966, #ffffff); -webkit-background-clip: text; }
+@keyframes glow { 0%,100% { filter: drop-shadow(0 0 20px rgba(255,217,102,0.3)); } 50% { filter: drop-shadow(0 0 40px rgba(255,217,102,0.6)); } }
+.animate-title span { display: block; font-size: 40px; color: var(--primary-color); }
+[data-theme="night"] .animate-title span { color: var(--accent-color); }
+
+.animate-text { font-size: 24px; color: var(--text-dark); margin-bottom: 35px; animation: slideFromRight 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes slideFromRight {
+    0% { opacity: 0; transform: translateX(150px) scale(0.8); }
+    100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ========== الصورة الشخصية ========== */
+.profile-image-container { flex: 1; display: flex; justify-content: center; align-items: center; animation: float 5s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+.profile-image { width: 100%; max-width: 500px; position: relative; cursor: pointer; }
+.profile-image img {
+    width: 100%; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; box-shadow: 0 30px 40px rgba(0,0,0,0.2);
+    transition: var(--transition); border: 5px solid var(--accent-color);
+}
+.profile-image:hover img { transform: scale(1.08) rotate(5deg); border-radius: 50%; box-shadow: 0 40px 60px rgba(255,217,102,0.4); }
+.profile-glow {
+    position: absolute; top: -20px; left: -20px; right: -20px; bottom: -20px;
+    background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%); opacity: 0;
+    transition: var(--transition); border-radius: 50%; filter: blur(20px); z-index: -1;
+}
+.profile-image:hover .profile-glow { opacity: 0.6; animation: pulse-glow 1.5s infinite; }
+@keyframes pulse-glow { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.2); opacity: 0.8; } }
+
+.name-badge {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    padding: 18px 35px; border-radius: 60px; display: inline-flex; align-items: center; gap: 18px;
+    margin-bottom: 35px; font-size: 26px; animation: badgePulse 2s infinite;
+    border: 3px solid var(--accent-color); box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+@keyframes badgePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 15px 30px var(--accent-color); } }
+
+.btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    border: none; padding: 20px 50px; font-size: 22px; border-radius: 60px; cursor: pointer;
+    transition: var(--transition); display: inline-flex; align-items: center; gap: 15px;
+    position: relative; overflow: hidden; border: 3px solid var(--accent-color);
+}
+.btn::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: 0.5s;
+}
+.btn:hover::before { left: 100%; }
+.btn:hover { transform: translateY(-8px) scale(1.05); box-shadow: 0 20px 40px var(--accent-color); }
+.btn i { transition: var(--transition); }
+.btn:hover i { transform: translateX(-15px); }
+
+/* ========== زر العودة للأعلى ========== */
+.scroll-top {
+    position: fixed; bottom: 35px; left: 35px; width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    border: none; border-radius: 50%; cursor: pointer; display: none; justify-content: center;
+    align-items: center; font-size: 24px; box-shadow: 0 5px 25px rgba(43,75,59,0.4);
+    transition: var(--transition); z-index: 999; border: 3px solid var(--accent-color);
+    animation: scrollBounce 2s infinite;
+}
+@keyframes scrollBounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.scroll-top:hover { transform: scale(1.1) rotate(360deg); background: var(--accent-color); color: var(--primary-dark); }
+.scroll-top.show { display: flex; }
+
+/* ========== التايم لاين (الروتين) ========== */
+.timeline { position: relative; padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+.timeline::before {
+    content: ''; position: absolute; right: 50px; top: 0; height: 100%; width: 6px;
+    background: linear-gradient(to bottom, #2b4b3b, #ffd966, #2b4b3b); border-radius: 3px;
+    box-shadow: 0 0 15px rgba(255,217,102,0.5); animation: timelineGlow 3s infinite;
+}
+@keyframes timelineGlow { 0%,100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+.timeline-item {
+    position: relative; margin-bottom: 50px; padding-right: 100px;
+    opacity: 0; transform: translateX(50px); animation: slideInTimeline 0.8s forwards;
+}
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.2s; }
+.timeline-item:nth-child(3) { animation-delay: 0.3s; }
+.timeline-item:nth-child(4) { animation-delay: 0.4s; }
+.timeline-item:nth-child(5) { animation-delay: 0.5s; }
+.timeline-item:nth-child(6) { animation-delay: 0.6s; }
+.timeline-item:nth-child(7) { animation-delay: 0.7s; }
+.timeline-item:nth-child(8) { animation-delay: 0.8s; }
+.timeline-item:nth-child(9) { animation-delay: 0.9s; }
+.timeline-item:nth-child(10) { animation-delay: 1s; }
+.timeline-item:nth-child(11) { animation-delay: 1.1s; }
+
+@keyframes slideInTimeline { to { opacity: 1; transform: translateX(0); } }
+
+.time-badge {
+    position: absolute; right: 0; top: 0; background: linear-gradient(135deg, #2b4b3b, #1d3529);
+    color: white; padding: 12px 25px; border-radius: 50px; font-weight: bold; font-size: 20px;
+    box-shadow: 0 10px 20px rgba(43,75,59,0.4); border: 3px solid #ffd966; z-index: 10;
+    animation: badgePop 0.5s ease-out;
+}
+@keyframes badgePop { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.timeline-content {
+    background: white; padding: 30px 40px; border-radius: 30px; box-shadow: 0 15px 35px rgba(43,75,59,0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; overflow: hidden;
+    border: 3px solid transparent; background-clip: padding-box; border-image: linear-gradient(135deg, #2b4b3b, #ffd966, #2b4b3b); border-image-slice: 1;
+}
+[data-theme="night"] .timeline-content { background: var(--bg-card); color: var(--text-dark); }
+.timeline-content:hover { transform: translateX(-15px) scale(1.02); box-shadow: 0 25px 45px rgba(43,75,59,0.25); border-color: #ffd966; }
+.timeline-content h3 { font-size: 32px; color: #2b4b3b; margin-bottom: 15px; display: flex; align-items: center; gap: 15px; border-bottom: 3px solid #ffd966; padding-bottom: 15px; }
+[data-theme="night"] .timeline-content h3 { color: var(--accent-color); }
+.timeline-content p { font-size: 22px; line-height: 1.8; color: #444; margin-bottom: 20px; }
+[data-theme="night"] .timeline-content p { color: var(--text-dark); }
+
+.prayer-check {
+    margin-top: 20px; display: flex; align-items: center; gap: 15px; background: linear-gradient(135deg, #f5f7fa, #e9f2e9);
+    padding: 15px 20px; border-radius: 50px; border: 2px solid #2b4b3b; transition: 0.3s;
+}
+[data-theme="night"] .prayer-check { background: var(--bg-card); }
+.prayer-check:hover { transform: scale(1.02); background: linear-gradient(135deg, #e9f2e9, #f5f7fa); }
+.prayer-check input[type="checkbox"] { width: 28px; height: 28px; cursor: pointer; accent-color: #2b4b3b; transform: scale(1.2); }
+.prayer-check label { font-size: 20px; font-weight: 600; color: #2b4b3b; cursor: pointer; flex: 1; }
+[data-theme="night"] .prayer-check label { color: var(--accent-color); }
+
+/* ========== الإحصائيات ========== */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 50px; padding: 20px;
+}
+.stat-card {
+    background: linear-gradient(135deg, #2b4b3b, #1d3529); color: white; padding: 25px;
+    border-radius: 20px; text-align: center; border: 3px solid #ffd966; animation: statPulse 2s infinite;
+}
+.stat-card i { font-size: 40px; color: #ffd966; margin-bottom: 10px; }
+.stat-number { font-size: 36px; font-weight: bold; }
+.stat-label { font-size: 16px; margin-top: 5px; }
+@keyframes statPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); box-shadow: 0 0 30px #ffd966; } }
+
+/* ========== بطاقات الأدعية ========== */
+.duas-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 35px; padding: 20px; }
+.dua-category {
+    background: var(--bg-card); border-radius: 40px; padding: 35px; box-shadow: var(--shadow);
+    transition: var(--transition); position: relative; overflow: hidden; border: 3px solid var(--accent-color);
+}
+.dua-category:hover { transform: translateY(-15px) scale(1.02); box-shadow: var(--shadow-hover); }
+.dua-category h3 { color: var(--primary-color); font-size: 30px; margin-bottom: 30px; border-bottom: 4px solid var(--accent-color); padding-bottom: 15px; }
+[data-theme="night"] .dua-category h3 { color: var(--accent-color); }
+
+.dua-card {
+    background: var(--bg-light); padding: 25px; border-radius: 25px; margin-bottom: 25px;
+    transition: var(--transition); border-right: 8px solid var(--accent-color); cursor: pointer;
+    position: relative; overflow: hidden;
+}
+.dua-card:hover { transform: translateX(-15px) scale(1.02); box-shadow: 0 15px 30px rgba(0,0,0,0.15); background: var(--bg-card); }
+.dua-card p { font-size: 22px; line-height: 2; color: var(--text-dark); font-family: 'Amiri', serif; margin-bottom: 15px; }
+.dua-source { color: var(--accent-color); font-size: 16px; font-weight: 600; background: var(--primary-color); display: inline-block; padding: 8px 20px; border-radius: 50px; }
+
+/* ========== بطاقات الكتب ========== */
+.books-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; padding: 20px; }
+.book-card {
+    background: var(--bg-card); border-radius: 40px; overflow: hidden; box-shadow: var(--shadow);
+    transition: var(--transition); position: relative; border: 3px solid var(--accent-color);
+    animation: bookAppear 0.8s ease forwards; opacity: 0; transform: translateY(30px);
+}
+.book-card:nth-child(1) { animation-delay: 0.1s; }
+.book-card:nth-child(2) { animation-delay: 0.2s; }
+.book-card:nth-child(3) { animation-delay: 0.3s; }
+.book-card:nth-child(4) { animation-delay: 0.4s; }
+@keyframes bookAppear { to { opacity: 1; transform: translateY(0); } }
+.book-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: var(--shadow-hover); }
+
+.book-cover {
+    height: 250px; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+}
+.book-cover i { font-size: 100px; color: var(--accent-color); animation: bookIconFloat 3s infinite; }
+@keyframes bookIconFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-15px) rotate(5deg); } }
+.book-cover::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent); animation: bookShine 4s infinite;
+}
+@keyframes bookShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.book-info { padding: 25px; }
+.book-title { font-size: 26px; color: var(--primary-color); margin-bottom: 10px; font-weight: 700; }
+[data-theme="night"] .book-title { color: var(--accent-color); }
+.book-category {
+    display: inline-block; background: var(--accent-color); color: var(--primary-dark);
+    padding: 8px 18px; border-radius: 50px; font-size: 16px; font-weight: 600; margin-bottom: 15px;
+}
+.book-description { font-size: 18px; line-height: 1.8; color: var(--text-dark); margin-bottom: 20px; }
+.book-meta { display: flex; gap: 20px; color: var(--text-muted); font-size: 16px; margin-bottom: 20px; }
+.book-meta i { color: var(--accent-color); margin-left: 5px; }
+
+.book-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    border: none; padding: 12px 25px; border-radius: 50px; font-size: 18px; cursor: pointer;
+    transition: var(--transition); display: inline-flex; align-items: center; gap: 10px;
+    border: 2px solid var(--accent-color); width: 100%; justify-content: center;
+}
+.book-btn:hover { transform: translateY(-3px); background: var(--accent-color); color: var(--primary-dark); }
+
+/* ========== باقي التنسيقات ========== */
+.prayer-times-container { background: white; border-radius: 40px; padding: 40px; box-shadow: var(--shadow); border: 3px solid var(--accent-color); }
+.location-input { display: flex; gap: 15px; margin-bottom: 30px; }
+.location-input input { flex: 1; padding: 15px; border: 3px solid var(--primary-color); border-radius: 15px; font-size: 18px; }
+.location-input button { background: var(--primary-color); color: white; border: none; padding: 15px 30px; border-radius: 15px; font-size: 18px; cursor: pointer; transition: var(--transition); }
+.location-input button:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+.prayer-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 30px 0; }
+.prayer-card { background: var(--bg-light); padding: 20px; border-radius: 20px; text-align: center; transition: var(--transition); border: 2px solid var(--primary-color); }
+.prayer-card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
+.prayer-name { font-size: 24px; font-weight: bold; color: var(--primary-color); margin-bottom: 10px; }
+[data-theme="night"] .prayer-name { color: var(--accent-color); }
+.prayer-time { font-size: 22px; color: var(--text-dark); background: var(--bg-card); padding: 10px; border-radius: 10px; }
+
+.next-prayer {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    padding: 20px; border-radius: 50px; font-size: 24px; text-align: center; margin-top: 30px;
+    border: 3px solid var(--accent-color); display: flex; align-items: center; justify-content: center; gap: 15px;
+}
+#next-prayer-name { color: var(--accent-color); font-size: 28px; font-weight: bold; }
+#next-prayer-time { background: var(--accent-color); color: var(--primary-dark); padding: 8px 20px; border-radius: 50px; }
+
+/* ========== الأذكار ========== */
+.azkar-container { max-width: 1200px; margin: auto; padding: 20px; }
+.azkar-category { margin-bottom: 40px; }
+.azkar-category h3 { font-size: 28px; color: var(--primary-color); margin-bottom: 20px; border-right: 6px solid var(--accent-color); padding-right: 15px; }
+[data-theme="night"] .azkar-category h3 { color: var(--accent-color); }
+
+.zekr-card {
+    background: var(--bg-card); border: 4px solid var(--accent-color); border-radius: 20px;
+    padding: 30px; margin: 20px auto; max-width: 750px; text-align: center; font-size: 23px;
+    line-height: 2.2; box-shadow: var(--shadow); transition: 0.4s ease; position: relative; overflow: hidden;
+}
+.zekr-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: var(--shadow-hover); border-color: var(--accent-color); }
+.zekr-card p { margin-bottom: 20px; font-weight: 500; color: var(--text-dark); }
+
+.zekr-counter { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.counter-btn {
+    background: var(--accent-color); border: none; padding: 8px 18px; border-radius: 10px;
+    color: var(--primary-dark); font-size: 18px; cursor: pointer; transition: 0.3s;
+}
+.counter-btn:hover { background: var(--primary-color); color: white; transform: scale(1.1); }
+.counter-num { font-size: 20px; font-weight: bold; color: var(--accent-color); }
+
+/* ========== السيرة النبوية ========== */
+.seerah-container { background: var(--bg-card); border-radius: 30px; padding: 40px; box-shadow: var(--shadow); border: 3px solid var(--accent-color); }
+.seerah-section { margin-bottom: 40px; }
+.seerah-title { color: var(--primary-color); font-size: 32px; margin-bottom: 20px; border-right: 5px solid var(--accent-color); padding-right: 15px; }
+[data-theme="night"] .seerah-title { color: var(--accent-color); }
+.seerah-text {
+    background: var(--bg-light); padding: 30px; border-radius: 20px; font-size: 20px;
+    line-height: 2; color: var(--text-dark); position: relative;
+}
+.seerah-highlight { color: var(--accent-color); font-weight: 700; }
+
+/* ========== الفرائض ========== */
+.fiqh-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 20px; }
+.fiqh-card { background: var(--bg-card); border-radius: 30px; padding: 30px; box-shadow: var(--shadow); transition: var(--transition); border: 3px solid var(--accent-color); }
+.fiqh-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+.fiqh-icon { width: 70px; height: 70px; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 20px; }
+.fiqh-card h3 { color: var(--primary-color); font-size: 24px; margin-bottom: 15px; }
+[data-theme="night"] .fiqh-card h3 { color: var(--accent-color); }
+.fiqh-list { list-style: none; }
+.fiqh-list li { padding: 10px 0; border-bottom: 1px dashed #eee; display: flex; align-items: center; gap: 10px; color: var(--text-dark); }
+.fiqh-list li i { color: var(--accent-color); font-size: 14px; }
+
+/* ========== أحكام التلاوة ========== */
+.tajweed-container { background: var(--bg-card); border-radius: 30px; padding: 40px; box-shadow: var(--shadow); border: 3px solid var(--accent-color); }
+.tajweed-section { margin-bottom: 40px; }
+.tajweed-title { color: var(--primary-color); font-size: 28px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; }
+[data-theme="night"] .tajweed-title { color: var(--accent-color); }
+.tajweed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+.tajweed-card { background: var(--bg-light); padding: 25px; border-radius: 20px; transition: var(--transition); border: 2px solid transparent; }
+.tajweed-card:hover { border-color: var(--accent-color); transform: scale(1.02); }
+.tajweed-card h4 { color: var(--primary-color); font-size: 20px; margin-bottom: 15px; }
+.tajweed-example { background: var(--bg-card); padding: 15px; border-radius: 15px; margin-top: 15px; font-family: 'Amiri', serif; font-size: 20px; color: var(--primary-dark); text-align: center; border: 2px solid var(--accent-color); }
+
+/* ========== النصائح ========== */
+.tips-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; padding: 20px; }
+.tips-category { background: var(--bg-card); border-radius: 30px; padding: 30px; box-shadow: var(--shadow); transition: var(--transition); border: 3px solid var(--accent-color); }
+.tips-category:hover { transform: translateY(-10px); }
+.tips-category h3 { color: var(--primary-color); font-size: 26px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; border-bottom: 3px solid var(--accent-color); padding-bottom: 10px; }
+[data-theme="night"] .tips-category h3 { color: var(--accent-color); }
+.tips-list { list-style: none; }
+.tips-list li {
+    padding: 15px; margin-bottom: 10px; background: var(--bg-light); border-radius: 15px;
+    display: flex; align-items: center; gap: 15px; transition: var(--transition); border-right: 4px solid transparent;
+}
+.tips-list li:hover { border-right-color: var(--accent-color); background: var(--bg-card); transform: translateX(-5px); }
+.tips-list li i { color: var(--accent-color); font-size: 20px; min-width: 30px; }
+.tips-list li span { color: var(--text-dark); }
+
+/* ========== صفحة عني ========== */
+.about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 20px; }
+.about-image-section { position: relative; animation: fadeInScale 1s ease; }
+@keyframes fadeInScale { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+.about-image { width: 100%; border-radius: 30px; box-shadow: var(--shadow); transition: var(--transition); border: 5px solid var(--accent-color); }
+.about-image:hover { transform: scale(1.05) rotate(3deg); box-shadow: 0 30px 50px rgba(255, 217, 102, 0.493); }
+
+.about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 30px; }
+.about-stats .stat-card {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); color: white;
+    padding: 20px; border-radius: 20px; text-align: center; border: 2px solid var(--accent-color);
+}
+
+.about-info { background: var(--bg-card); padding: 40px; border-radius: 30px; box-shadow: var(--shadow); }
+.about-name { font-size: 42px; color: var(--primary-color); margin-bottom: 20px; position: relative; display: inline-block; }
+[data-theme="night"] .about-name { color: var(--accent-color); }
+.about-name::after {
+    content: ''; position: absolute; bottom: -10px; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+}
+.about-bio { font-size: 18px; line-height: 2; color: var(--text-dark); margin: 30px 0; }
+
+
+@keyframes gradientMove{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+.skills-title{
+font-size:28px;
+color:#00ff88a9;
+margin-bottom:25px;
+text-shadow:0 0 10px #ffffff2a;
+}
+
+/* كل مهارة */
+.skill{
+margin-bottom:25px;
+}
+
+/* اسم المهارة والرقم */
+.skill-info{
+display:flex;
+justify-content:space-between;
+margin-bottom:8px;
+}
+
+/* اسم المهارة */
+.skill-name{
+color:#0400ff;
+font-weight:bold;
+font-size:18px;
+text-shadow:0 0 10px #09ff00b9;
+animation: glow 2s infinite;
+}
+
+/* الرقم */
+.skill-percent{
+color:#ffd700;
+font-weight:bold;
+font-size:18px;
+}
+
+/* الشريط */
+.skill-bar{
+height:15px;
+background:#eee;
+border-radius:10px;
+overflow:hidden;
+}
+
+/* الجزء المتحرك */
+.skill-fill{
+height:100%;
+background:linear-gradient(90deg,#00ff88,#00cc66);
+animation:fillBar 2s forwards;
+}
+
+/* النسب */
+.html{
+width:90%;
+}
+
+.js{
+width:75%;
+}
+
+.quran{
+width:85%;
+}
+
+/* انيميشن الشريط */
+@keyframes fillBar{
+from{
+width:0;
+}
+}
+
+/* لمعة النص */
+@keyframes glow{
+0%{text-shadow:0 0 5px #00ff88;}
+50%{text-shadow:0 0 20px #00ff88;}
+100%{text-shadow:0 0 5px #00ff88;}
+}
+
+
+.skills-title{
+font-size:28px;
+margin-bottom:25px;
+color:#4da6ff;
+text-shadow:0 0 10px #4da6ff;
+}
+
+/* كل مهارة */
+.skill{
+margin-bottom:25px;
+}
+
+/* اسم المهارة والرقم */
+.skill-info{
+display:flex;
+justify-content:space-between;
+margin-bottom:8px;
+}
+
+/* اسم المهارة */
+.skill-name{
+font-weight:bold;
+font-size:18px;
+color:#cfd8ff;
+letter-spacing:1px;
+}
+
+/* الرقم */
+.skill-percent{
+color:#ffffff;
+font-weight:bold;
+}
+
+/* الشريط */
+.skill-bar{
+height:14px;
+background:#1b1b2f;
+border-radius:20px;
+overflow:hidden;
+box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+
+/* الجزء المتحرك */
+.skill-fill{
+height:100%;
+border-radius:20px;
+
+background: linear-gradient(
+90deg,
+#0048ff,
+#4da6ff,
+#8a2be2
+);
+
+background-size:200%;
+
+animation: fillBar 2s ease forwards,
+gradientMove 4s infinite;
+
+animation-delay:1s; /* التأخير */
+}
+
+/* النسب */
+.html{
+width:90%;
+}
+
+.js{
+width:75%;
+}
+
+.quran{
+width:85%;
+}
+
+/* انيميشن الامتلاء */
+@keyframes fillBar{
+from{
+width:0;
+}
+}
+
+/* حركة اللون */
+@keyframes gradientMove{
+0%{
+background-position:0%;
+}
+100%{
+background-position:200%;
+}
+}
+
+
+
+
+/* ========== صفحة الاتصال ========== */
+.contact-container { max-width: 800px; margin: 0 auto; background: var(--bg-card); border-radius: 40px; padding: 50px; box-shadow: var(--shadow); border: 3px solid var(--accent-color); }
+.contact-container form { display: flex; flex-direction: column; gap: 20px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contact-container label { display: block; margin-bottom: 10px; font-size: 18px; font-weight: bold; color: var(--primary-color); }
+[data-theme="night"] .contact-container label { color: var(--accent-color); }
+.contact-container input, .contact-container textarea {
+    width: 100%; padding: 18px; border: 3px solid var(--primary-color); border-radius: 20px;
+    font-size: 16px; background: var(--bg-light); color: var(--text-dark);
+}
+[data-theme="night"] .contact-container input, [data-theme="night"] .contact-container textarea {
+    border-color: var(--accent-color); background: var(--bg-card); color: var(--text-dark);
+}
+.contact-container button {
+    width: 100%; padding: 20px; background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: white; border: none; border-radius: 50px; font-size: 24px; font-weight: bold;
+    cursor: pointer; transition: var(--transition); border: 3px solid var(--accent-color);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.contact-container button:hover { transform: translateY(-5px); background: var(--accent-color); color: var(--primary-dark); }
+
+
+
+/* ========== تنسيقات للشاشات الصغيرة ========== */
+@media (max-width: 992px) {
+    .hero { flex-direction: column; text-align: center; }
+    .about-container { grid-template-columns: 1fr; }
+    .clock-time { font-size: 48px; }
+    .intro-title { font-size: 60px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .sidebar { width: 280px; }
+    .content.shifted { margin-right: 280px; }
+    .animate-title { font-size: 36px; }
+    .clock-time { font-size: 36px; }
+    .duas-container { grid-template-columns: 1fr; }
+    .location-input { flex-direction: column; }
+    .section-title { font-size: 32px; }
+    .timeline::before { right: 30px; }
+    .timeline-item { padding-right: 70px; }
+    .time-badge { font-size: 16px; padding: 8px 15px; }
+    .timeline-content { padding: 20px; }
+    .timeline-content h3 { font-size: 24px; }
+    .timeline-content p { font-size: 18px; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .content { padding: 15px; }
+    .clock-time { font-size: 28px; }
+    .btn { padding: 15px 30px; font-size: 16px; }
+    .profile-image { max-width: 300px; }
+    .intro-title { font-size: 40px; }
+    .intro-quran { font-size: 30px; }
+    .intro-bismillah { font-size: 40px; }
+    .timeline-item { padding-right: 50px; }
+    .time-badge { font-size: 14px; padding: 5px 12px; }
+    .timeline-content h3 { font-size: 20px; }
+    .timeline-content p { font-size: 16px; }
+}
+
+/* ========== نافذة عرض القصة المنبثقة ========== */
+.story-modal {
+    display: none;
+    position: fixed;
+    z-index: 10001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.story-modal-content {
+    background: linear-gradient(135deg, #ffffff81, #ffffff52);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 40px;
+    width: 80%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    border: 5px solid #ffd966;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalSlideUp 0.4s ease;
+}
+
+[data-theme="night"] .story-modal-content {
+    background: linear-gradient(135deg, #2d2d2d, #1a1f25);
+    color: rgb(255, 0, 0);
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.story-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #ffd966;
+    padding-bottom: 15px;
+}
+
+.story-modal-header h2 {
+    color: #2b4b3b;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+[data-theme="night"] .story-modal-header h2 {
+    color: #ffd966;
+}
+
+.story-close {
+    color: #ffd966;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2b4b3b;
+    border-radius: 50%;
+}
+
+.story-close:hover {
+    transform: rotate(90deg) scale(1.1);
+    background: #ffd966;
+    color: #2b4b3b;
+}
+
+.story-modal-body {
+    line-height: 2;
+    font-size: 20px;
+    color: #333;
+}
+
+[data-theme="night"] .story-modal-body {
+    color: #ff0000;
+}
+
+.story-modal-body p {
+    margin-bottom: 20px;
+    font-family: 'Amiri', serif;
+}
+
+.story-modal-body .quran-verse {
+    background: #2b4b3b;
+    color: #ff0000;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    font-size: 24px;
+    margin: 20px 0;
+    font-family: 'Amiri', serif;
+    border: 2px solid #ffd966;
+}
+ @keyframes slideUp {
+        from { opacity: 0; transform: translateY(100px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .book-card { background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s ease; border: 3px solid #ffd966; cursor: pointer; animation: cardAppear 0.5s ease forwards; opacity: 0; transform: translateY(30px); }
+    .book-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+    @keyframes cardAppear { to { opacity: 1; transform: translateY(0); } }
+    .book-cover { height: 200px; background: linear-gradient(135deg, #2b4b3b, #1d3529); display: flex; align-items: center; justify-content: center; }
+    .book-cover i { font-size: 80px; color: #ffd966; animation: iconFloat 3s infinite; }
+    @keyframes iconFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .book-info { padding: 25px; }
+    .book-title { font-size: 26px; color: #2b4b3b; margin-bottom: 10px; font-weight: 700; }
+    .book-category { display: inline-block; background: #ffd966; color: #1d3529; padding: 5px 15px; border-radius: 50px; font-size: 14px; margin-bottom: 15px; }
+    .book-description { font-size: 16px; line-height: 1.6; color: #666; margin-bottom: 15px; }
+    .book-meta { display: flex; gap: 20px; color: #888; font-size: 14px; margin-bottom: 15px; }
+    .book-meta i { color: #ffd966; margin-left: 5px; }
+    .book-btn { background: linear-gradient(135deg, #2b4b3b, #1d3529); color: white; border: none; padding: 10px 20px; border-radius: 50px; font-size: 16px; cursor: pointer; transition: all 0.3s ease; border: 2px solid #ffd966; width: 100%; }
+    .book-btn:hover { background: #ffd966; color: #1d3529
+
+    }
+
+
+
+
+
+
+/* الصندوق */
+
+.span{
+    width: 80%;
+    margin: 100px auto;
+    padding: 30px;
+    text-align: center;
+    border: 2px solid transparent;
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(5px);
+
+    transform: translateY(80px);
+    opacity: 0;
+
+    transition: all .6s ease;
+}
+
+/* يظهر عند السكرول */
+
+.span.show{
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* الهوفر */
+
+.span:hover{
+
+    border: 2px solid gold;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,215,0,0.2),
+        rgba(255,255,255,0.05)
+    );
+
+    box-shadow:
+    0 0 15px gold,
+    0 0 40px rgba(255,215,0,0.5);
+
+    transform: scale(1.03);
+
+}
+
+/* العناوين */
+
+h3{
+    color: white;
+    font-size: 32px;
+    margin-bottom: 15px;
+    transition: .4s;
+}
+
+h3:hover{
+    color: gold;
+    letter-spacing: 2px;
+}
+
+/* النص */
+
+h4{
+    color: rgba(0,255,120,0.9);
+    font-size: 19px;
+    line-height: 1.8;
+    transition: .4s;
+}
+
+h4:hover{
+    color: white;
+}
+
+
+
+
+
+/* ========== تحسينات متقدمة للشاشات الصغيرة جداً (أقل من 400px) ========== */
+@media (max-width: 400px) {
+    /* تقليل الحشو العام */
+    .content {
+        padding: 10px;
+    }
+
+    /* جعل البطاقات تأخذ العرض كامل مع مساحة بسيطة */
+    .duas-container,
+    .books-container,
+    .tips-wrapper,
+    .fiqh-container,
+    .stats-grid,
+    .prayer-cards {
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .dua-category,
+    .book-card,
+    .tips-category,
+    .fiqh-card,
+    .prayer-card,
+    .timeline-content {
+        padding: 15px;
+    }
+
+    /* تحسينات الخطوط */
+    .section-title {
+        font-size: 28px;
+        margin: 30px 0 20px;
+    }
+
+    .section-title i {
+        margin: 0 8px;
+    }
+
+    .animate-title {
+        font-size: 28px;
+    }
+
+    .animate-text {
+        font-size: 18px;
+    }
+
+    .clock-time {
+        font-size: 32px;
+    }
+
+    .clock-date,
+    .clock-city {
+        font-size: 16px;
+    }
+
+    /* تحسين شكل الصفحة الرئيسية */
+    .hero {
+        padding: 20px 10px;
+        gap: 30px;
+    }
+
+    .name-badge {
+        font-size: 18px;
+        padding: 12px 20px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 18px;
+    }
+
+    /* تحسين شكل التايم لاين */
+    .timeline-item {
+        padding-right: 60px;
+        margin-bottom: 30px;
+    }
+
+    .timeline::before {
+        right: 25px;
+    }
+
+    .time-badge {
+        font-size: 12px;
+        padding: 6px 12px;
+        right: -5px;
+    }
+
+    .timeline-content h3 {
+        font-size: 20px;
+    }
+
+    .timeline-content p {
+        font-size: 15px;
+    }
+
+    /* تحسين الأدعية والأذكار */
+    .dua-card p,
+    .zekr-card p {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .dua-source {
+        font-size: 14px;
+        padding: 5px 15px;
+    }
+
+    /* تحسين بطاقات الكتب */
+    .book-title {
+        font-size: 22px;
+    }
+
+    .book-description {
+        font-size: 15px;
+    }
+
+    /* تحسين صفحة عني */
+    .about-container {
+        padding: 10px;
+    }
+
+    .about-info {
+        padding: 20px;
+    }
+
+    .about-name {
+        font-size: 32px;
+    }
+
+    .about-bio {
+        font-size: 16px;
+    }
+
+    /* تحسين صفحة الاتصال */
+    .contact-container {
+        padding: 20px;
+    }
+
+    .contact-container button {
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    /* تحسين القائمة الجانبية */
+    .sidebar {
+        width: 260px;
+    }
+
+    .sidebar-header h2 {
+        font-size: 24px;
+    }
+
+    .nav-links li a {
+        font-size: 16px;
+        padding: 12px 15px;
+    }
+
+    /* تحسين الصفحة الرئيسية - النصوص الداخلية */
+    .span {
+        width: 95%;
+        padding: 20px;
+        margin: 50px auto;
+    }
+
+    .span h3 {
+        font-size: 24px;
+    }
+
+    .span h4 {
+        font-size: 16px;
+    }
+
+    /* تحسين الإحصائات */
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 28px;
+    }
+
+    .stat-label {
+        font-size: 14px;
+    }
+
+    /* تحسين صندوق الصلاة القادمة */
+    .next-prayer {
+        font-size: 18px;
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    #next-prayer-name {
+        font-size: 20px;
+    }
+
+    /* تحسين شكل الأزرار */
+    .book-btn,
+    .counter-btn {
+        font-size: 15px;
+        padding: 10px 15px;
+    }
+
+    /* تحسين شاشة الانترو */
+    .intro-title {
+        font-size: 36px;
+    }
+
+    .intro-quran {
+        font-size: 28px;
+    }
+
+    .intro-bismillah {
+        font-size: 32px;
+    }
+
+    .intro-subtitle {
+        font-size: 20px;
+    }
+
+    /* تحسين قائمة التمرير السريع */
+    .scroll-top {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        bottom: 20px;
+        left: 20px;
+    }
+
+    /* تحسين نافذة القصة المنبثقة */
+    .story-modal-content {
+        width: 95%;
+        padding: 20px;
+        margin: 10% auto;
+    }
+
+    .story-modal-header h2 {
+        font-size: 24px;
+    }
+
+    .story-modal-body {
+        font-size: 16px;
+    }
+
+    .story-modal-body .quran-verse {
+        font-size: 18px;
+        padding: 15px;
+    }
+}
+
+/* ========== تحسينات إضافية للشاشات الصغيرة جداً (اقل من 320px - شاشات ضيقة) ========== */
+@media (max-width: 320px) {
+    .clock-time {
+        font-size: 24px;
+    }
+
+    .animate-title {
+        font-size: 24px;
+    }
+
+    .name-badge {
+        font-size: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .btn {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+
+    .timeline-item {
+        padding-right: 50px;
+    }
+
+    .time-badge {
+        font-size: 10px;
+        padding: 4px 8px;
+        right: -8px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .contact-container input,
+    .contact-container textarea {
+        padding: 12px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ========== تحسين لعرض الجوال في الوضع الأفقي (Landscape) ========== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .sidebar {
+        overflow-y: auto;
+    }
+
+    .nav-links {
+        padding: 15px;
+    }
+
+    .nav-links li a {
+        padding: 8px 15px;
+        font-size: 16px;
+    }
+
+    .intro-overlay .intro-content {
+        transform: scale(0.8);
+    }
+
+    .clock-container {
+        padding: 15px;
+    }
+
+    .clock-time {
+        font-size: 36px;
+    }
+}
+
+/* ========== تحسين للشاشات الكبيرة جداً (اكثر من 1400px) ========== */
+@media (min-width: 1400px) {
+    .duas-container,
+    .books-container,
+    .tips-wrapper,
+    .fiqh-container {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    .timeline {
+        max-width: 1400px;
+    }
+
+    .content {
+        max-width: 1800px;
+        margin: 0 auto;
+    }
+}
+
+/* ========== تحسين شاشة الانترو (تعديل بسيط للسرعة) ========== */
+@keyframes hideIntro {
+    0%, 70% { opacity: 1; visibility: visible; } /* كانت 80%، خففتها عشان تختفي أسرع شوية */
+    100% { opacity: 0; visibility: hidden; }
+}
+
+/* ========== تحسين ظهور العناصر عند السكرول ========== */
+.timeline-item,
+.dua-card,
+.fiqh-card,
+.tips-category,
+.book-card,
+.zekr-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.timeline-item.show,
+.dua-card.show,
+.fiqh-card.show,
+.tips-category.show,
+.book-card.show,
+.zekr-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+
+
+
+
+
+
+</style>
+<body>
+
+     <!-- شاشة الانترو -->
+    <div class="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="intro-quran">﴿ وَمَا أُوتِيتُم مِّنَ الْعِلْمِ إِلَّا قَلِيلًا ﴾</div>
+            <p class="intro-subtitle">الإسراء - 85</p>
+            <p class="intro-ayat">رحلة إيمانية متكاملة .. قرآن .. دعاء .. سيرة .. وأحكام</p>
+            <div class="intro-spinner"></div>
+        </div>
+    </div>
+
+    <!-- زر القائمة -->
+    <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- القائمة الجانبية -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>يومي مع الله<span>روتيني اليومي</span></h2>
+            <button class="close-btn" id="closeBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#home"><i class="fas fa-home"></i>الرئيسية</a></li>
+            <li><a href="#routine"><i class="fas fa-clock"></i>روتيني اليومي</a></li>
+            <li><a href="#prayer"><i class="fas fa-mosque"></i>مواقيت الصلاة</a></li>
+            <li><a href="#duas"><i class="fas fa-hands-praying"></i>الأدعية (100+)</a></li>
+            <li><a href="#seerah"><i class="fas fa-book"></i>السيرة النبوية</a></li>
+            <li><a href="#library"><i class="fas fa-book-open"></i>مكتبة قصص الأنبياء</a></li>
+            <li><a href="#fiqh"><i class="fas fa-scale-balanced"></i>الفرائض والسنن</a></li>
+            <li><a href="#tajweed"><i class="fas fa-quran"></i>أحكام التلاوة</a></li>
+            <li><a href="#azkar"><i class="fas fa-dove"></i>الأذكار</a></li>
+            <li><a href="#tips"><i class="fas fa-lightbulb"></i>نصائح (100+)</a></li>
+            <li><a href="#about"><i class="fas fa-user"></i>عني</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i>اتصل بي</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>تصميم: <span id="userName">عمار حامد علي</span></p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <body>
+
+        <body>
+   
+
+</body>
+
+
+    <!-- المحتوى الرئيسي -->
+    <main class="content" id="content">
+        <!-- الصفحة الرئيسية -->
+        <section id="home" class="page active-page">
+            <div class="hero">
+                <div class="hero-text">
+
+                    
+                    <!-- الساعة الرقمية -->
+                    <div class="clock-container">
+                        <button class="theme-toggle" id="themeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <div class="clock-city">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>دمياط، مصر</span>
+                        </div>
+                        <div class="clock-time" id="digitalClock">--:--:--</div>
+                        <div class="clock-date" id="gregorianDate"></div>
+                        <div class="clock-date" id="hijriDate"></div>
+                    </div>
+
+                    <h1 class="animate-title">مرحباً بك في <span>يومي مع الله</span></h1>
+                    <p class="animate-text">رحلة إيمانية متكاملة .. قرآن .. دعاء .. سيرة .. وأحكام</p>
+                    
+                    <div class="name-badge">
+                        <i class="fas fa-pen-fancy"></i>
+                        <span>عمار حامد علي</span>
+                        <i class="fas fa-heart" style="color: #ff6b6b;"></i>
+                    </div>
+                    
+                    <button class="btn" onclick="navigateTo('duas')">
+                        ابدأ رحلتك الإيمانية <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+
+                
+                <div class="profile-image-container">
+                    <div class="profile-image">
+                        <img src="images/hd_restoration_result_image.png" alt="صورتي">
+                             
+                        <div class="profile-glow"></div>
+                    </div>
+                </div>
+            </div>
+
+            
+       
+ <div id="home-content" class="page-content">
+        <div class="span">
+
+<h3>✨ روتيني اليومي</h3>
+
+<h4>
+هذا الموقع يساعدك على تنظيم يومك بطريقة جميلة ومفيدة.
+من خلاله تستطيع معرفة أفضل الأعمال اليومية
+التي تقربك من الله وتجعل حياتك أكثر هدوءًا
+وتوازنًا بين العبادة والعمل والحياة.
+الموقع صُمم ليكون دليلك اليومي نحو حياة أفضل.
+</h4>
+
+</div>
+
+
+<div class="span">
+
+<h3>📿 بداية يومك مع الله</h3>
+
+<h4>
+بداية اليوم بذكر الله تمنح القلب طمأنينة كبيرة.
+في هذا الموقع ستجد اقتراحات لروتين صباحي بسيط
+يبدأ بالصلاة وقراءة القرآن والأذكار.
+هذه العادات الصغيرة تصنع فرقًا كبيرًا في حياتك
+وتجعل يومك مليئًا بالبركة والنشاط.
+</h4>
+
+</div>
+
+
+<div class="span">
+
+<h3>⏰ تنظيم الوقت</h3>
+
+<h4>
+تنظيم الوقت من أهم الأشياء التي يحتاجها الإنسان.
+الموقع يساعدك على ترتيب يومك بين الدراسة
+والعبادة والعمل والراحة.
+عندما يكون لديك نظام واضح ليومك
+ستلاحظ زيادة في الإنتاجية والراحة النفسية.
+</h4>
+<br>
+<br>
+<h3>اهلا بك في موقعي </h3>
+                <br>
+                <br>
+                <h4>هذه هي الصفحه الرئيسيه من موقعي </h4>
+                <br>
+                <h4>هذا الموقع مصمم ليمشي الناس علي روتين يومي منتظم ومرتب </h4>
+                <br>
+                <h4>انا الان ادرس لغه البرمجه والذكاء الاصطناعي في المدرسه واحب ان اتعلم اكثر واكثر عن لغه "JavaScript" لأنشأ المزيد من المواقع المفيده </h4>
+                <br>
+                <h4>انا اريد ان ينتظم الناس جميعا علي هذا الروتين بأذن الله </h4>
+                <br>
+</div>
+
+ </div>
+
+
+
+        </section>
+
+
+
+           
+</section>
+
+        <!-- صفحة الروتين اليومي -->
+        <!-- صفحة الروتين اليومي - النسخة المطورة -->
+<section id="routine" class="page">
+    <h2 class="section-title">
+        <i class="fas fa-clock"></i> 
+        روتيني اليومي مع الله
+        <i class="fas fa-star"></i>
+    </h2>
+    
+    <div class="timeline">
+        <!-- الفجر -->
+        <div class="timeline-item" data-prayer="true">
+            <div class="time-badge">
+                <i class="fas fa-moon"></i> 04:30 ص
+            </div>
+            <div class="timeline-content animated-border">
+                <h3>
+                    <i class="fas fa-mosque"></i>
+                    صلاة الفجر
+                </h3>
+                <p>الاستيقاظ قبل الأذان بـ15 دقيقة • الوضوء • صلاة الفجر في المسجد • أذكار الصباح • ورد القرآن (15 دقيقة)</p>
+                <div class="prayer-check">
+                    <input type="checkbox" id="fajr-routine">
+                    <label for="fajr-routine">✅ تم الأداء - الحمد لله</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- الضحى -->
+        <div class="timeline-item">
+            <div class="time-badge">
+                <i class="fas fa-sun"></i> 06:00 ص
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-book-open"></i>
+                    ورد القرآن الكريم
+                </h3>
+                <p>قراءة جزء كامل من القرآن مع التدبر • تفسير الآيات • حفظ جديد (5 آيات)</p>
+            </div>
+        </div>
+
+        <!-- الإفطار -->
+        <div class="timeline-item">
+            <div class="time-badge">
+                <i class="fas fa-utensils"></i> 07:00 ص
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-bread-slice"></i>
+                    الإفطار
+                </h3>
+                <p>إفطار صحي • شرب الماء • ذكر الله • استعداد لليوم</p>
+            </div>
+        </div>
+
+        <!-- الدراسة/العمل -->
+        <div class="timeline-item">
+            <div class="time-badge">
+                <i class="fas fa-briefcase"></i> 08:00 ص
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-laptop"></i>
+                    الدراسة / العمل
+                </h3>
+                <p>بدء المهام اليومية • استراحات منتظمة • ذكر الله بين المهام</p>
+            </div>
+        </div>
+
+        <!-- الظهر -->
+        <div class="timeline-item" data-prayer="true">
+            <div class="time-badge">
+                <i class="fas fa-sun"></i> 12:00 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-mosque"></i>
+                    صلاة الظهر
+                </h3>
+                <p>صلاة الظهر في وقتها • سنة الظهر (4 ركعات) • استراحة غداء • قيلولة (سنة)</p>
+                <div class="prayer-check">
+                    <input type="checkbox" id="dhuhr-routine">
+                    <label for="dhuhr-routine">✅ تم الأداء - الحمد لله</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- العصر -->
+        <div class="timeline-item" data-prayer="true">
+            <div class="time-badge">
+                <i class="fas fa-cloud-sun"></i> 03:30 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-mosque"></i>
+                    صلاة العصر
+                </h3>
+                <p>صلاة العصر • أذكار المساء المبكرة • متابعة المهام</p>
+                <div class="prayer-check">
+                    <input type="checkbox" id="asr-routine">
+                    <label for="asr-routine">✅ تم الأداء - الحمد لله</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- المغرب -->
+        <div class="timeline-item" data-prayer="true">
+            <div class="time-badge">
+                <i class="fas fa-sunset"></i> 05:15 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-mosque"></i>
+                    صلاة المغرب
+                </h3>
+                <p>صلاة المغرب • أذكار المساء • وقت عائلي • ذكر الله</p>
+                <div class="prayer-check">
+                    <input type="checkbox" id="maghrib-routine">
+                    <label for="maghrib-routine">✅ تم الأداء - الحمد لله</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- العشاء -->
+        <div class="timeline-item" data-prayer="true">
+            <div class="time-badge">
+                <i class="fas fa-moon"></i> 07:00 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-mosque"></i>
+                    صلاة العشاء
+                </h3>
+                <p>صلاة العشاء • ورد من الأذكار • قراءة قرآن</p>
+                <div class="prayer-check">
+                    <input type="checkbox" id="isha-routine">
+                    <label for="isha-routine">✅ تم الأداء - الحمد لله</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- تطوير الذات -->
+        <div class="timeline-item">
+            <div class="time-badge">
+                <i class="fas fa-brain"></i> 08:00 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-graduation-cap"></i>
+                    تطوير الذات
+                </h3>
+                <p>قراءة كتاب • تعلم مهارة جديدة • كورس • هواية مفضلة</p>
+            </div>
+        </div>
+
+        <!-- مراجعة اليوم -->
+        <div class="timeline-item">
+            <div class="time-badge">
+                <i class="fas fa-clipboard-list"></i> 09:30 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-check-double"></i>
+                    مراجعة اليوم
+                </h3>
+                <p>مراجعة الإنجازات • حساب الأذكار • التخطيط للغد • دعاء المساء</p>
+            </div>
+        </div>
+
+        <!-- النوم -->
+        <div class="timeline-item">
+            <div class="time-badge">
+                <i class="fas fa-bed"></i> 10:30 م
+            </div>
+            <div class="timeline-content">
+                <h3>
+                    <i class="fas fa-power-off"></i>
+                    النوم
+                </h3>
+                <p>أذكار النوم • نوم على طهارة • نية صيام الغد • راحة للجسم والروح</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- إضافة إحصائيات سريعة -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 50px; padding: 20px;">
+        <div style="background: linear-gradient(135deg, #2b4b3b, #1d3529); color: white; padding: 25px; border-radius: 20px; text-align: center; border: 3px solid #ffd966; animation: statPulse 2s infinite;">
+            <i class="fas fa-check-circle" style="font-size: 40px; color: #ffd966; margin-bottom: 10px;"></i>
+            <div style="font-size: 36px; font-weight: bold;">5/5</div>
+            <div>صلواتي اليوم</div>
+        </div>
+        <div style="background: linear-gradient(135deg, #2b4b3b, #1d3529); color: white; padding: 25px; border-radius: 20px; text-align: center; border: 3px solid #ffd966;">
+            <i class="fas fa-quran" style="font-size: 40px; color: #ffd966; margin-bottom: 10px;"></i>
+            <div style="font-size: 36px; font-weight: bold;">30</div>
+            <div>دقيقة قرآن</div>
+        </div>
+        <div style="background: linear-gradient(135deg, #2b4b3b, #1d3529); color: white; padding: 25px; border-radius: 20px; text-align: center; border: 3px solid #ffd966;">
+            <i class="fas fa-heart" style="font-size: 40px; color: #ffd966; margin-bottom: 10px;"></i>
+            <div style="font-size: 36px; font-weight: bold;">100+</div>
+            <div>ذكر وتسبيح</div>
+        </div>
+        <div style="background: linear-gradient(135deg, #2b4b3b, #1d3529); color: white; padding: 25px; border-radius: 20px; text-align: center; border: 3px solid #ffd966;">
+            <i class="fas fa-star" style="font-size: 40px; color: #ffd966; margin-bottom: 10px;"></i>
+            <div style="font-size: 36px; font-weight: bold;">10/10</div>
+            <div>إنجاز اليوم</div>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes statPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px #ffd966; }
+        }
+    </style>
+</section>
+
+        <!-- صفحة مواقيت الصلاة -->
+        <section id="prayer" class="page">
+            <h2 class="section-title"><i class="fas fa-mosque"></i> مواقيت الصلاة</h2>
+            
+            <div class="prayer-times-container">
+                <div class="location-input">
+                    <input type="text" id="cityInput" placeholder="أدخل المدينة (مثال: دمياط)" value="دمياط">
+                    <input type="text" id="countryInput" placeholder="أدخل الدولة (مثال: مصر)" value="مصر">
+                    <button onclick="updatePrayerTimes()">
+                        <i class="fas fa-search"></i> تحديث
+                    </button>
+                </div>
+
+                <div class="prayer-cards">
+                    <div class="prayer-card">
+                        <div class="prayer-name">الفجر</div>
+                        <div class="prayer-time" id="fajr-time">04:15 ص</div>
+                    </div>
+                    <div class="prayer-card">
+                        <div class="prayer-name">الظهر</div>
+                        <div class="prayer-time" id="dhuhr-time">11:48 ص</div>
+                    </div>
+                    <div class="prayer-card">
+                        <div class="prayer-name">العصر</div>
+                        <div class="prayer-time" id="asr-time">03:20 م</div>
+                    </div>
+                    <div class="prayer-card">
+                        <div class="prayer-name">المغرب</div>
+                        <div class="prayer-time" id="maghrib-time">05:15 م</div>
+                    </div>
+                    <div class="prayer-card">
+                        <div class="prayer-name">العشاء</div>
+                        <div class="prayer-time" id="isha-time">06:45 م</div>
+                    </div>
+                </div>
+
+                <div class="next-prayer">
+                    <i class="fas fa-bell"></i>
+                    <span>الصلاة القادمة: </span>
+                    <span id="next-prayer-name">العصر</span>
+                    <span id="next-prayer-time">03:20 م</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الأدعية (100+) -->
+        <section id="duas" class="page">
+            <h2 class="section-title"><i class="fas fa-hands-praying"></i> 100+ دعاء من القرآن والسنة</h2>
+            
+            <div class="duas-container">
+                <!-- أدعية قرآنية -->
+                <div class="dua-category">
+                    <h3>📖 أدعية من القرآن (30 دعاء)</h3>
+                    <div class="dua-card">
+                        <p>رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
+                        <div class="dua-source">البقرة 201</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا</p>
+                        <div class="dua-source">البقرة 286</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً</p>
+                        <div class="dua-source">آل عمران 8</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ</p>
+                        <div class="dua-source">آل عمران 16</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبِّ هَبْ لِي مِن لَّدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ</p>
+                        <div class="dua-source">آل عمران 38</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ</p>
+                        <div class="dua-source">آل عمران 53</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِي أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا</p>
+                        <div class="dua-source">آل عمران 147</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</p>
+                        <div class="dua-source">الأعراف 23</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَتَوَفَّنَا مُسْلِمِينَ</p>
+                        <div class="dua-source">الأعراف 126</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي</p>
+                        <div class="dua-source">طه 25-26</div>
+                    </div>
+                    <!-- نضيف 20 دعاء آخر في الكود الفعلي -->
+                </div>
+
+                <!-- أدعية نبوية -->
+                <div class="dua-category">
+                    <h3>🤲 أدعية نبوية شريفة (40 دعاء)</h3>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك الهدى والتقى والعفاف والغنى</p>
+                        <div class="dua-source">صحيح مسلم</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل</p>
+                        <div class="dua-source">البخاري</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك الجنة وما قرب إليها من قول وعمل</p>
+                        <div class="dua-source">ابن ماجه</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أعوذ بك من علم لا ينفع، وقلب لا يخشع</p>
+                        <div class="dua-source">مسلم</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك العفو والعافية في الدنيا والآخرة</p>
+                        <div class="dua-source">الترمذي</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك</p>
+                        <div class="dua-source">مسلم</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك حبك، وحب من يحبك، وحب عمل يبلغني حبك</p>
+                        <div class="dua-source">الترمذي</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أعوذ بك من جهد البلاء، ودرك الشقاء</p>
+                        <div class="dua-source">البخاري</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك الثبات في الأمر، والعزيمة على الرشد</p>
+                        <div class="dua-source">النسائي</div>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أعوذ بك من منكرات الأخلاق والأعمال والأهواء</p>
+                        <div class="dua-source">الترمذي</div>
+                    </div>
+                </div>
+
+                <!-- أدعية الصباح والمساء -->
+                <div class="dua-category">
+                    <h3>🌅 أذكار وأدعية الصباح والمساء (20 دعاء)</h3>
+                    <div class="dua-card">
+                        <p>اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور</p>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك</p>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك</p>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك</p>
+                    </div>
+                </div>
+
+                <!-- أدعية الرزق والتوفيق -->
+                <div class="dua-category">
+                    <h3>💼 أدعية الرزق والتوفيق (15 دعاء)</h3>
+                    <div class="dua-card">
+                        <p>اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك</p>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً</p>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك من فضلك ورحمتك، فإنه لا يملكها إلا أنت</p>
+                    </div>
+                </div>
+
+                <!-- أدعية الحج والعمرة -->
+                <div class="dua-category">
+                    <h3>🕋 أدعية الحج والعمرة (10 أدعية)</h3>
+                    <div class="dua-card">
+                        <p>لبيك اللهم لبيك، لبيك لا شريك لك لبيك، إن الحمد والنعمة لك والملك</p>
+                    </div>
+                    <div class="dua-card">
+                        <p>اللهم إني أسألك الجنة وما قرب إليها من قول وعمل</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة السيرة النبوية -->
+        <section id="seerah" class="page">
+            <h2 class="section-title"><i class="fas fa-book"></i> السيرة النبوية الشريفة</h2>
+            
+            <div class="seerah-container">
+                <div class="seerah-section">
+                    <h3 class="seerah-title">🌺 مولده ﷺ ونشأته</h3>
+                    <div class="seerah-text">
+                        ولد سيدنا محمد ﷺ في مكة المكرمة يوم الاثنين 12 ربيع الأول عام الفيل (حوالي 570 ميلادية). 
+                        أبوه عبد الله بن عبد المطلب توفي قبل ولادته، وأمه آمنة بنت وهب توفيت وعمره 6 سنوات.
+                        كفله جده عبد المطلب ثم عمه أبو طالب. عمل في رعي الغنم ثم في التجارة.
+                        عُرف بالصادق الأمين قبل البعثة.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">💍 زواجه من خديجة رضي الله عنها</h3>
+                    <div class="seerah-text">
+                        تزوج النبي ﷺ من السيدة خديجة بنت خويلد وعمره 25 سنة، وكان عمرها 40 سنة.
+                        أنجبت له كل أولاده إلا إبراهيم. كانت نعم الزوجة والنصير.
+                        مكث معها 25 سنة ولم يتزوج عليها حتى ماتت.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">📿 بداية الوحي</h3>
+                    <div class="seerah-text">
+                        في غار حراء، نزل جبريل عليه السلام على النبي ﷺ وهو ابن 40 سنة.
+                        أول آية نزلت: <span class="seerah-highlight">اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ</span>.
+                        عاد خائفاً إلى خديجة فطمأنته وذهبت به إلى ورقة بن نوفل.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">🤲 الدعوة سراً وجهراً</h3>
+                    <div class="seerah-text">
+                        بدأ النبي ﷺ دعوته سراً 3 سنوات، أسلم فيها أبو بكر وعلي وخديجة وزيد.
+                        ثم أمره الله بالجهر بالدعوة: <span class="seerah-highlight">فَاصْدَعْ بِمَا تُؤْمَرُ</span>.
+                        لاقى المشركون به وبأصحابه أشد أنواع الأذى.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title"> الهجرة إلى الحبشة</h3>
+                    <div class="seerah-text">
+                        أذن النبي ﷺ لأصحابه بالهجرة إلى الحبشة فراراً بدينهم.
+                        هاجر 11 رجلاً و4 نساء، ثم هاجر جماعة ثانية منهم جعفر بن أبي طالب.
+                        استقبلهم النجاشي أحسن استقبال وحماهم من قريش.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title"> عام الحزن</h3>
+                    <div class="seerah-text">
+                        في عام 10 من البغثه النبويه توفيت السيدة خديجة رضي الله عنها، ثم توفي عمه أبو طالب.
+                        اشتد أذى المشركين على النبي ﷺ بعد موت عمه.
+                        سمي هذا العام بعام الحزن.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">🌙 الإسراء والمعراج</h3>
+                    <div class="seerah-text">
+                        أسري بالنبي ﷺ من المسجد الحرام إلى المسجد الأقصى، ثم عرج به إلى السماوات العلى.
+                        فرضت في هذه الليلة الصلوات الخمس.
+                        رأى الأنبياء والجنة والنار.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title"> الهجرة إلى المدينة</h3>
+                    <div class="seerah-text">
+                        بعد بيعة العقبة، أذن الله للمسلمين بالهجرة إلى المدينة.
+                        هاجر النبي ﷺ مع أبي بكر، واختبأ في غار ثور 3 أيام.
+                        وصل إلى المدينة في 12 ربيع الأول واستقبله الأنصار بالترحاب.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">⚔️ الغزوات والسرايا</h3>
+                    <div class="seerah-text">
+                        غزوة بدر الكبرى (2هـ): انتصار المسلمين على المشركين.
+                        غزوة أحد (3هـ): استشهاد حمزة وهزيمة المسلمين لمخالفة الرماة.
+                        غزوة الخندق (5هـ): حفر الخندق ونصر الله للمؤمنين.
+                        غزوة تبوك (9هـ): آخر غزوات النبي ﷺ.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">🕊️ فتح مكة</h3>
+                    <div class="seerah-text">
+                        في رمضان 8هـ دخل النبي ﷺ مكة فاتحاً دون قتال.
+                        عفا عن أهلها وقال: <span class="seerah-highlight">اذهبوا فأنتم الطلقاء</span>.
+                        كسر الأصنام حول الكعبة ونادى بالحق.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title">🕋 حجة الوداع</h3>
+                    <div class="seerah-text">
+                        في السنة 10هـ حج النبي ﷺ حجة الوداع.
+                        الخطبه العظيمه للمسلمين والتي نصت علي  :  <span class="seerah-highlight">التأكيد علي حرمه الدماء والاموال والاعراض بين المسلمين , الامر بالتمسك بكتاب الله  , المساواه بين الناس جميعا  </span>.
+                        نزلت آية: <span class="seerah-highlight">الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ</span>.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title"> وفاته ﷺ</h3>
+                    <div class="seerah-text">
+                        توفي النبي ﷺ يوم الاثنين 12 ربيع الأول السنة 11هـ وعمره 63 سنة.
+                        دفن في حجرة عائشة رضي الله عنها تحت مكان فراشه.
+                        آخر كلماته: <span class="seerah-highlight">اللهم الرفيق الأعلى</span>.
+                    </div>
+                </div>
+
+                <div class="seerah-section">
+                    <h3 class="seerah-title"> أخلاقه ﷺ</h3>
+                    <div class="seerah-text">
+                        كان ﷺ أحلم الناس وأشجعهم وأكرمهم.
+                        يخصف نعله ويخيط ثوبه ويخدم نفسه.
+                        يبدأ من لقيه بالسلام، وكان أجود بالخير من الريح المرسلة.
+                        ما عاب طعاماً قط، إن اشتهاه أكله وإلا تركه.
+                        كان يداعب أهله وأصحابه، وكان يساعد اهله ويساعد الفقراء والمحتاجين .
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الفرائض والسنن -->
+        <section id="fiqh" class="page">
+            <h2 class="section-title"><i class="fas fa-scale-balanced"></i> الفرائض والسنن والأحكام</h2>
+            
+            <div class="fiqh-container">
+                <!-- الفرائض -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-star-and-crescent"></i>
+                    </div>
+                    <h3>الفرائض (أركان الإسلام)</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> الشهادتان (لا إله إلا الله محمد رسول الله)</li>
+                        <li><i class="fas fa-check-circle"></i> إقامة الصلاة (5 صلوات في اليوم)</li>
+                        <li><i class="fas fa-check-circle"></i> إيتاء الزكاة (2.5% من المال)</li>
+                        <li><i class="fas fa-check-circle"></i> صوم رمضان (شهر كامل)</li>
+                        <li><i class="fas fa-check-circle"></i> حج البيت لمن استطاع إليه سبيلاً</li>
+                    </ul>
+                </div>
+
+                <!-- السنن المؤكدة -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h3>السنن المؤكدة</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> صلاة الوتر (3 ركعات)</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة الضحى (2-8 ركعات)</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة السنن الرواتب (12 ركعة يومياً)</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة الاستسقاء عند الجدب</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة الكسوف للشمس والخسوف للقمر</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة الاستخارة عند الحيرة</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة الحاجة لقضاء الحوائج</li>
+                        <li><i class="fas fa-check-circle"></i> صلاة التوبة عند فعل الذنب</li>
+                    </ul>
+                </div>
+
+                <!-- أحكام الصلاة -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    <h3>أحكام الصلاة</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> شروط الصلاة: الإسلام، العقل، التمييز، رفع الحدث، ستر العورة، دخول الوقت، استقبال القبلة</li>
+                        <li><i class="fas fa-check-circle"></i> أركان الصلاة: النية، تكبيرة الإحرام، القيام، الفاتحة، الركوع، الرفع منه، السجود، الجلوس بين السجدتين، الطمأنينة، التشهد الأخير، الجلوس له، الصلاة على النبي، التسليم</li>
+                        <li><i class="fas fa-check-circle"></i> واجبات الصلاة: التكبيرات عدا الإحرام، التسبيح في الركوع والسجود، سمع الله لمن حمده، ربنا ولك الحمد، رب اغفر لي، التشهد الأول</li>
+                        <li><i class="fas fa-check-circle"></i> سنن الصلاة: رفع اليدين، وضع اليمين على الشمال، دعاء الاستفتاح، التعوذ، التأمين، قراءة سورة بعد الفاتحة</li>
+                    </ul>
+                </div>
+
+                <!-- أحكام الصيام -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h3>أحكام الصيام</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> أركان الصيام: النية، الإمساك عن المفطرات من الفجر للمغرب</li>
+                        <li><i class="fas fa-check-circle"></i> مبطلات الصيام: الأكل والشرب عمداً، الجماع، الحيض والنفاس، القيء عمداً</li>
+                        <li><i class="fas fa-check-circle"></i> مكروهات الصيام: المبالغة في المضمضة، ذوق الطعام، الحجامة</li>
+                        <li><i class="fas fa-check-circle"></i> سنن الصيام: السحور، تعجيل الفطر، الدعاء عند الفطر، الإفطار على رطب</li>
+                    </ul>
+                </div>
+
+                <!-- أحكام الزكاة -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>أحكام الزكاة</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> شروط وجوب الزكاة: الإسلام، الحرية، ملك النصاب، حولان الحول</li>
+                        <li><i class="fas fa-check-circle"></i> نصاب الذهب: 85 جراماً، الفضة: 595 جراماً</li>
+                        <li><i class="fas fa-check-circle"></i> مصارف الزكاة: الفقراء، المساكين، العاملون عليها، المؤلفة قلوبهم، الرقاب، الغارمون، في سبيل الله، ابن السبيل</li>
+                    </ul>
+                </div>
+
+                <!-- أحكام الحج -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-kaaba"></i>
+                    </div>
+                    <h3>أحكام الحج</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> أركان الحج: الإحرام، الوقوف بعرفة، طواف الإفاضة، السعي بين الصفا والمروة</li>
+                        <li><i class="fas fa-check-circle"></i> واجبات الحج: الإحرام من الميقات، رمي الجمار، المبيت بمزدلفة ومنى، طواف الوداع</li>
+                        <li><i class="fas fa-check-circle"></i> محظورات الإحرام: حلق الشعر، تقليم الأظافر، الطيب، الجماع، الصيد</li>
+                    </ul>
+                </div>
+
+                <!-- آداب إسلامية -->
+                <div class="fiqh-card">
+                    <div class="fiqh-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>آداب إسلامية</h3>
+                    <ul class="fiqh-list">
+                        <li><i class="fas fa-check-circle"></i> آداب الأكل والشرب: التسمية، الأكل باليمين، الأكل مما يليك، حمد الله بعد الطعام</li>
+                        <li><i class="fas fa-check-circle"></i> آداب النوم: النوم على طهارة، النوم على الشق الأيمن، أذكار النوم</li>
+                        <li><i class="fas fa-check-circle"></i> آداب السلام: إفشاء السلام، رد السلام، المصافحة</li>
+                        <li><i class="fas fa-check-circle"></i> آداب العطاس: حمد الله بعد العطاس، تشميت العاطس</li>
+                        <li><i class="fas fa-check-circle"></i> آداب اللباس: لبس الجديد، الدعاء عند لبس الثوب، البدء باليمين</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة أحكام التلاوة -->
+        <section id="tajweed" class="page">
+            <h2 class="section-title"><i class="fas fa-quran"></i> أحكام تلاوة القرآن الكريم</h2>
+            
+            <div class="tajweed-container">
+                <div class="tajweed-section">
+                    <h3 class="tajweed-title"><i class="fas fa-circle"></i> الاستعاذة والبسملة</h3>
+                    <div class="tajweed-grid">
+                        <div class="tajweed-card">
+                            <h4>الاستعاذة</h4>
+                            <p>أعوذ بالله من الشيطان الرجيم - تقال عند بدء القراءة</p>
+                            <div class="tajweed-example">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>البسملة</h4>
+                            <p>بسم الله الرحمن الرحيم - تقال في أول كل سورة إلا براءة</p>
+                            <div class="tajweed-example">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tajweed-section">
+                    <h3 class="tajweed-title"><i class="fas fa-circle"></i> أحكام النون الساكنة والتنوين</h3>
+                    <div class="tajweed-grid">
+                        <div class="tajweed-card">
+                            <h4>الإظهار</h4>
+                            <p>إخراج النون الساكنة أو التنوين من مخرجها بدون غنة. حروفه: ء هـ ع ح غ خ</p>
+                            <div class="tajweed-example">مَنْ آمَنَ - عَذَابٌ أَلِيمٌ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>الإدغام</h4>
+                            <p>إدخال النون الساكنة أو التنوين في الحرف الذي بعدهما. حروفه: ي ر م ل و ن</p>
+                            <div class="tajweed-example">مَنْ يَعْمَلْ - رَسُولٌ مِّنَ اللَّهِ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>الإقلاب</h4>
+                            <p>قلب النون الساكنة أو التنوين ميماً مخفاة مع غنة. حرفه: ب فقط</p>
+                            <div class="tajweed-example">مِن بَعْدِ - سَمِيعٌ بَصِيرٌ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>الإخفاء</h4>
+                            <p>النطق بالنون الساكنة أو التنوين بصفة بين الإظهار والإدغام مع غنة. حروفه: باقي الحروف</p>
+                            <div class="tajweed-example">مِن دُونِ - رِيحًا صَرْصَرًا</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tajweed-section">
+                    <h3 class="tajweed-title"><i class="fas fa-circle"></i> أحكام الميم الساكنة</h3>
+                    <div class="tajweed-grid">
+                        <div class="tajweed-card">
+                            <h4>الإخفاء الشفوي</h4>
+                            <p>إخفاء الميم الساكنة عند الباء مع غنة. حرفه: ب فقط</p>
+                            <div class="tajweed-example">تَرْمِيهِم بِحِجَارَةٍ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>الإدغام الشفوي</h4>
+                            <p>إدغام الميم الساكنة في الميم التي بعدها. حرفه: م فقط</p>
+                            <div class="tajweed-example">لَكُم مَّا - أَم مَّن</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>الإظهار الشفوي</h4>
+                            <p>إظهار الميم الساكنة عند باقي الحروف</p>
+                            <div class="tajweed-example">عَلَيْهِمْ وَلَا - أَنْعَمْتَ عَلَيْهِمْ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tajweed-section">
+                    <h3 class="tajweed-title"><i class="fas fa-circle"></i> أحكام المد</h3>
+                    <div class="tajweed-grid">
+                        <div class="tajweed-card">
+                            <h4>المد الطبيعي</h4>
+                            <p>مد بمقدار حركتين. يكون في حروف المد الثلاثة (ا و ي) دون سبب</p>
+                            <div class="tajweed-example">قَالَ - يَقُولُ - رَسُولٌ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>المد المتصل</h4>
+                            <p>مد بمقدار 4-5 حركات. إذا جاء حرف مد وبعده همزة في نفس الكلمة</p>
+                            <div class="tajweed-example">السَّمَاء - جَاءَ - سُوءَ</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>المد المنفصل</h4>
+                            <p>مد بمقدار 4-5 حركات. إذا جاء حرف مد في آخر كلمة وهمزة في أول الكلمة التالية</p>
+                            <div class="tajweed-example">بِمَا أُنزِلَ - يَا أَيُّهَا</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>مد اللين</h4>
+                            <p>مد بمقدار 2-4-6 حركات. إذا كان الحرفان (و، ي) ساكنان بعد فتح</p>
+                            <div class="tajweed-example">الْبَيْت - الْخَوْف</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tajweed-section">
+                    <h3 class="tajweed-title"><i class="fas fa-circle"></i> أحكام الراءات</h3>
+                    <div class="tajweed-grid">
+                        <div class="tajweed-card">
+                            <h4>تفخيم الراء</h4>
+                            <p>تفخم الراء إذا كانت مفتوحة أو مضمومة أو ساكنة بعد فتح أو ضم</p>
+                            <div class="tajweed-example">رَبَّنَا - رُسُل - وَالْعَصْر</div>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>ترقيق الراء</h4>
+                            <p>ترقق الراء إذا كانت مكسورة أو ساكنة بعد كسر</p>
+                            <div class="tajweed-example">رِجَال - مِّن رَّبِّهِمْ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tajweed-section">
+                    <h3 class="tajweed-title"><i class="fas fa-circle"></i> كيفية تعلم القراءة الصحيحة</h3>
+                    <div class="tajweed-grid">
+                        <div class="tajweed-card">
+                            <h4>١. التلقي على الشيخ</h4>
+                            <p>لا يمكن تعلم التجويد دون التلقي على شيخ متقن لتصحيح الأخطاء</p>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>٢. الاستماع للقراء</h4>
+                            <p>الاستماع لكبار القراء مثل الحصري والمنشاوي ومصطفى إسماعيل</p>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>٣. التكرار والممارسة</h4>
+                            <p>تكرار الآيات ومحاولة تقليد القراء مع مراعاة الأحكام</p>
+                        </div>
+                        <div class="tajweed-card">
+                            <h4>٤. حفظ المتون</h4>
+                            <p>حفظ متون التجويد مثل "التحفة" و"الجزرية"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+       
+
+
+
+
+        <!-- صفحة الأذكار -->
+       <!-- صفحة الأذكار المتكاملة (100+ ذكر) -->
+<section id="azkar" class="page">
+    <h2 class="section-title">
+        <i class="fas fa-dove"></i> 
+        الأذكار اليومية (100+ ذكر)
+        <i class="fas fa-star"></i>
+    </h2>
+    
+    <div class="azkar-container">
+        <!-- ===== أذكار الصباح (30 ذكر) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-sun"></i> أذكار الصباح (30)</h3>
+            
+            <div class="zekr-card">
+                <p>أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لله، وَالْحَمْدُ لله، لا إِلَهَ إِلاَّ الله وَحْدَهُ لا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-sun"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسألُك العفوَ والعافيةَ في الدنيا والآخرةِ، اللهمَّ إني أسألُك العفوَ والعافيةَ في ديني ودنياي وأهلي ومالي</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-heart"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-moon"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-star"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-heart"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ عافني في بدني، اللهمَّ عافني في سمعي، اللهمَّ عافني في بصري، لا إله إلا أنت</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-eye"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أعوذ بك من الكفر والفقر وعذاب القبر، لا إله إلا أنت</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-shield"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم (7 مرات)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-throne"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-book"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>سبحان الله وبحمده (100 مرة)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-pray"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== أذكار المساء (30 ذكر) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-moon"></i> أذكار المساء (30)</h3>
+            
+            <div class="zekr-card">
+                <p>أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لله، وَالْحَمْدُ لله، لا إِلَهَ إِلاَّ الله وَحْدَهُ لا شَرِيكَ لَهُ</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-moon"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-star"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-crown"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-heart"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ عافني في بدني، اللهمَّ عافني في سمعي، اللهمَّ عافني في بصري، لا إله إلا أنت</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-eye"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أعوذ بك من الكفر والفقر وعذاب القبر، لا إله إلا أنت</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-shield-alt"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>أعوذ بكلمات الله التامات من شر ما خلق (3 مرات)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-lock"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسألك الجنة وما قرب إليها من قول وعمل</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-tree"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أعوذ بك من النار وما قرب إليها من قول وعمل</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-fire"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>سبحان الله (33 مرة) - الحمد لله (33 مرة) - الله أكبر (34 مرة)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-praying-hands"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== أذكار بعد الصلاة (25 ذكر) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-mosque"></i> أذكار بعد الصلاة (25)</h3>
+            
+            <div class="zekr-card">
+                <p>أستغفر الله (ثلاثاً) اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-peace"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-crown"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-gift"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>سبحان الله (33 مرة) - الحمد لله (33 مرة) - الله أكبر (33 مرة) - لا إله إلا الله وحده لا شريك له (مرة)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-star-and-crescent"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-graduation-cap"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ أعني على ذكرك وشكرك وحسن عبادتك</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-hands-helping"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني ظلمت نفسي ظلماً كثيراً ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرة من عندك وارحمني إنك أنت الغفور الرحيم</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== أذكار النوم (20 ذكر) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-bed"></i> أذكار النوم (20)</h3>
+            
+            <div class="zekr-card">
+                <p>باسمك اللهمَّ أموت وأحيا</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-bed"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسلمت نفسي إليك، ووجهت وجهي إليك، وفوضت أمري إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ رب السماوات ورب الأرض ورب العرش العظيم، ربنا ورب كل شيء، فالق الحب والنوى، منزل التوراة والإنجيل والفرقان، أعوذ بك من شر كل شيء أنت آخذ بناصيته</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-shield"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ قني عذابك يوم تبعث عبادك</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-fire"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>باسم الله وضعت جنبي، اللهمَّ اغفر لي ذنبي، وأخسئ شيطاني، وفك رهاني، واجعلني في الندي الأعلى</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-angel"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ رب السماوات السبع ورب العرش العظيم، ربنا ورب كل شيء، أنت الظاهر فليس فوقك شيء، وأنت الباطن فليس دونك شيء</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-star"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>آية الكرسي - الله لا إله إلا هو الحي القيوم...</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-quran"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>قل هو الله أحد (3 مرات)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-pray"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== أذكار الاستيقاظ (15 ذكر) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-sun"></i> أذكار الاستيقاظ (15)</h3>
+            
+            <div class="zekr-card">
+                <p>الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-sun"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-crown"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>سبحان الله، والحمد لله، والله أكبر، ولا إله إلا الله (10 مرات)</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-praying-hands"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسألك من فضلك ورحمتك، فإنه لا يملكها إلا أنت</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== أذكار الدخول والخروج (10 أذكار) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-door-open"></i> أذكار الدخول والخروج (10)</h3>
+            
+            <div class="zekr-card">
+                <p>بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-door-open"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أسألك خير المولج وخير المخرج، باسم الله ولجنا، وباسم الله خرجنا، وعلى الله ربنا توكلنا</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-hand-peace"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ إني أعوذ بك أن أضل أو أضل، أو أزل أو أزل، أو أظلم أو أظلم، أو أجهل أو يجهل علي</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-shield-alt"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== أذكار الطعام (10 أذكار) ===== -->
+        <div class="azkar-category">
+            <h3><i class="fas fa-utensils"></i> أذكار الطعام (10)</h3>
+            
+            <div class="zekr-card">
+                <p>بسم الله الرحمن الرحيم</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-utensils"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>اللهمَّ بارك لنا فيما رزقتنا وقنا عذاب النار</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-hands"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+            
+            <div class="zekr-card">
+                <p>الحمد لله الذي أطعمنا وسقانا وجعلنا مسلمين</p>
+                <div class="zekr-counter">
+                    <i class="fas fa-heart"></i>
+                    <button class="counter-btn" onclick="incrementCounter(this, 100)">+1</button>
+                    <span class="counter-num">0</span>
+                    <span>/ 100</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- صفحة النصائح (100+) -->
+        <section id="tips" class="page">
+            <h2 class="section-title"><i class="fas fa-lightbulb"></i> 100+ نصيحة لتطوير الذات</h2>
+            
+            <div class="tips-wrapper">
+                <!-- نصائح إيمانية -->
+                <div class="tips-category">
+                    <h3><i class="fas fa-heart"></i> نصائح إيمانية (25 نصيحة)</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> حافظ على الصلوات الخمس في أوقاتها</li>
+                        <li><i class="fas fa-check"></i> اقرأ وردك اليومي من القرآن ولو 10 آيات</li>
+                        <li><i class="fas fa-check"></i> أكثر من الاستغفار (مئة مرة يومياً)</li>
+                        <li><i class="fas fa-check"></i> صلاة الضحى تزيد الرزق والبركة</li>
+                        <li><i class="fas fa-check"></i> أذكار الصباح والمساء حصنك من كل شر</li>
+                        <li><i class="fas fa-check"></i> قم الليل ولو بركعتين خفيفتين</li>
+                        <li><i class="fas fa-check"></i> صيام الاثنين والخميس سنة عظيمة</li>
+                        <li><i class="fas fa-check"></i> تصدق ولو بشق تمرة</li>
+                        <li><i class="fas fa-check"></i> صل على النبي ﷺ 100 مرة يومياً</li>
+                        <li><i class="fas fa-check"></i> تفكر في خلق الله يزيد إيمانك</li>
+                        <li><i class="fas fa-check"></i> حافظ على سنة الوضوء قبل النوم</li>
+                        <li><i class="fas fa-check"></i> اقرأ سورة الملك قبل النوم تنجيك من عذاب القبر</li>
+                        <li><i class="fas fa-check"></i> سورة الكهف يوم الجمعة نور ما بين الجمعتين</li>
+                        <li><i class="fas fa-check"></i> الدعاء في السجود أقرب ما يكون للإجابة</li>
+                        <li><i class="fas fa-check"></i> لا تترك سنة الفجر فركعتا الفجر خير من الدنيا وما فيها</li>
+                    </ul>
+                </div>
+
+                <!-- نصائح نفسية -->
+                <div class="tips-category">
+                    <h3><i class="fas fa-brain"></i> نصائح نفسية (20 نصيحة)</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> توكل على الله ولا تيأس</li>
+                        <li><i class="fas fa-check"></i> ابتسم في وجه الآخرين صدقة</li>
+                        <li><i class="fas fa-check"></i> لا تحمل هم الغد يكفيك هم اليوم</li>
+                        <li><i class="fas fa-check"></i> تقبل النقد برحابة صدر</li>
+                        <li><i class="fas fa-check"></i> سامح الآخرين تريح نفسك</li>
+                        <li><i class="fas fa-check"></i> خصص وقتاً لنفسك للاسترخاء</li>
+                        <li><i class="fas fa-check"></i> تعلم قول "لا" للأمور التي لا تريدها</li>
+                        <li><i class="fas fa-check"></i> تقبل أنك لست مثالياً</li>
+                        <li><i class="fas fa-check"></i> أحط نفسك بأشخاص إيجابيين</li>
+                        <li><i class="fas fa-check"></i> اكتب ما تشعر به لتفريغ مشاعرك</li>
+                        <li><i class="fas fa-check"></i> مارس هواية تحبها يومياً</li>
+                        <li><i class="fas fa-check"></i> لا تقارن نفسك بالآخرين</li>
+                        <li><i class="fas fa-check"></i> احتفل بإنجازاتك الصغيرة</li>
+                        <li><i class="fas fa-check"></i> تعلم من أخطائك ولا تجلد نفسك</li>
+                        <li><i class="fas fa-check"></i> خذ قسطاً كافياً من النوم 7-8 ساعات</li>
+                    </ul>
+                </div>
+
+                <!-- نصائح صحية -->
+                <div class="tips-category">
+                    <h3><i class="fas fa-heartbeat"></i> نصائح صحية (20 نصيحة)</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> اشرب 8 أكواب ماء يومياً</li>
+                        <li><i class="fas fa-check"></i> امشي 30 دقيقة يومياً على الأقل</li>
+                        <li><i class="fas fa-check"></i> تناول الفواكه والخضروات الطازجة</li>
+                        <li><i class="fas fa-check"></i> قلل من السكريات والمقليات</li>
+                        <li><i class="fas fa-check"></i> نم مبكراً واستيقظ مبكراً</li>
+                        <li><i class="fas fa-check"></i> تناول وجبة الإفطار بانتظام</li>
+                        <li><i class="fas fa-check"></i> تجنب الأكل قبل النوم بساعتين</li>
+                        <li><i class="fas fa-check"></i> مارس تمارين التنفس العميق</li>
+                        <li><i class="fas fa-check"></i> حافظ على وزن صحي</li>
+                        <li><i class="fas fa-check"></i> قلل من المشروبات الغازية</li>
+                        <li><i class="fas fa-check"></i> تناول المكسرات والفواكه المجففة</li>
+                        <li><i class="fas fa-check"></i> تعرض لأشعة الشمس 15 دقيقة يومياً</li>
+                        <li><i class="fas fa-check"></i> ابتعد عن التدخين والكحول</li>
+                        <li><i class="fas fa-check"></i> نظف أسنانك مرتين يومياً</li>
+                        <li><i class="fas fa-check"></i> أجر فحوصات طبية دورية</li>
+                    </ul>
+                </div>
+
+                <!-- نصائح دراسية -->
+                <div class="tips-category">
+                    <h3><i class="fas fa-graduation-cap"></i> نصائح دراسية (15 نصيحة)</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> نظم وقتك بين الدراسة والراحة</li>
+                        <li><i class="fas fa-check"></i> استخدم تقنية البومودورو (25 دقيقة دراسة - 5 دقائق راحة)</li>
+                        <li><i class="fas fa-check"></i> ادرس في مكان هادئ ومريح</li>
+                        <li><i class="fas fa-check"></i> دوّن ملاحظاتك أثناء الدراسة</li>
+                        <li><i class="fas fa-check"></i> ابدأ بالمواد الصعبة أولاً</li>
+                        <li><i class="fas fa-check"></i> راجع دروسك أولاً بأول</li>
+                        <li><i class="fas fa-check"></i> اشرح ما تعلمته لشخص آخر</li>
+                        <li><i class="fas fa-check"></i> استخدم الخرائط الذهنية للتلخيص</li>
+                        <li><i class="fas fa-check"></i> خذ قسطاً كافياً من النوم قبل الامتحان</li>
+                        <li><i class="fas fa-check"></i> ادع الله قبل المذاكرة وبعدها</li>
+                        <li><i class="fas fa-check"></i> اقرأ سؤال الامتحان جيداً قبل الإجابة</li>
+                        <li><i class="fas fa-check"></i> ثق في قدراتك ولا تستسلم</li>
+                        <li><i class="fas fa-check"></i> كافئ نفسك بعد الإنجاز</li>
+                        <li><i class="fas fa-check"></i> تعلم من أخطائك في الامتحانات السابقة</li>
+                        <li><i class="fas fa-check"></i> استشر معلميك عندما تواجه صعوبة</li>
+                    </ul>
+                </div>
+
+                <!-- نصائح اجتماعية -->
+                <div class="tips-category">
+                    <h3><i class="fas fa-users"></i> نصائح اجتماعية (15 نصيحة)</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> صل رحمك ولو مرة في الشهر</li>
+                        <li><i class="fas fa-check"></i> كن لطيفاً مع والديك واخدمهما</li>
+                        <li><i class="fas fa-check"></i> اختر أصدقاء صالحين يعينونك على الخير</li>
+                        <li><i class="fas fa-check"></i> ساعد المحتاجين بقدر استطاعتك</li>
+                        <li><i class="fas fa-check"></i> ابتعد عن الغيبة والنميمة</li>
+                        <li><i class="fas fa-check"></i> أطعم الطعام وأفش السلام</li>
+                        <li><i class="fas fa-check"></i> زر المريض ولو مرة في الشهر</li>
+                        <li><i class="fas fa-check"></i> احترم جيرانك ولا تؤذهم</li>
+                        <li><i class="fas fa-check"></i> شارك في الأعمال التطوعية</li>
+                        <li><i class="fas fa-check"></i> تعلم فن الاستماع للآخرين</li>
+                        <li><i class="fas fa-check"></i> قدم النصيحة برفق ولين</li>
+                        <li><i class="fas fa-check"></i> سامح من أساء إليك</li>
+                        <li><i class="fas fa-check"></i> كن وفياً لوعودك</li>
+                        <li><i class="fas fa-check"></i> فرج كربة مسلم</li>
+                        <li><i class="fas fa-check"></i> أحب لأخيك ما تحب لنفسك</li>
+                    </ul>
+                </div>
+
+                <!-- نصائح مالية -->
+                <div class="tips-category">
+                    <h3><i class="fas fa-coins"></i> نصائح مالية (10 نصائح)</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> ادخر 10% من دخلك شهرياً</li>
+                        <li><i class="fas fa-check"></i> ضع ميزانية لإنفاقك والتزم بها</li>
+                        <li><i class="fas fa-check"></i> تجنب الديون والاستهلاك التقسيطي</li>
+                        <li><i class="fas fa-check"></i> استثمر في نفسك بتطوير مهاراتك</li>
+                        <li><i class="fas fa-check"></i> تصدق ولو بالقليل فبركة المال في الصدقة</li>
+                        <li><i class="fas fa-check"></i> تعلم أساسيات الاستثمار</li>
+                        <li><i class="fas fa-check"></i> خطط لمستقبلك المالي</li>
+                        <li><i class="fas fa-check"></i> اشتر ما تحتاج لا ما تريد</li>
+                        <li><i class="fas fa-check"></i> قارن الأسعار قبل الشراء</li>
+                        <li><i class="fas fa-check"></i> تجنب القمار والميسر</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة عني -->
+        <!-- صفحة عني -->
+<section id="about" class="page">
+    <h2 class="section-title"><i class="fas fa-user"></i> من أنا</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px; background: linear-gradient(#0295cf, #000000); border-radius: 30px; padding: 40px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+        <!-- الصورة -->
+        <div style="text-align: center;">
+            <img src="images/hd_restoration_result_image.png" alt="صورتي"
+style="width: 100%; max-width: 350px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; border: 5px solid #2b4b3b; box-shadow: 0 20px 30px rgb(238, 255, 0); animation: float 4s ease-in-out infinite;">
+            
+                 
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 30px;">
+                <div style="background: #2b4b3b; color: white; padding: 20px; border-radius: 20px; text-align: center; border: 2px solid #ffd966;">
+                    <div style="font-size: 40px; font-weight: bold;">16</div>
+                    <div>سنة</div>
+                </div>
+                <div style="background: #2b4b3b; color: white; padding: 20px; border-radius: 20px; text-align: center; border: 2px solid #ffd966;">
+                    <div style="font-size: 40px; font-weight: bold;">10+</div>
+                    <div>مشاريع</div>
+                </div>
+                <div style="background: #2b4b3b; color: white; padding: 20px; border-radius: 20px; text-align: center; border: 2px solid #ffd966;">
+                    <div style="font-size: 40px; font-weight: bold;">5</div>
+                    <div>صلواتي</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- المعلومات -->
+        <div>
+            <h1 style="font-size: 48px; color: #4b0000; margin-bottom: 20px; border-right: 5px solid #ffd966; padding-right: 20px;">عمار حامد علي</h1>
+            
+            <p style="font-size: 22px; line-height: 1.8; margin-bottom: 30px; background: rgb(0, 174, 255); padding: 30px; border-radius: 20px;">
+                👋 أنا عمار، عمري 16 سنة، طالب في الصف الأول الثانوي. 
+                💻 أحب البرمجة والتقنية وأسعى دائماً لتطوير نفسي في هذا المجال.
+                🌟 أنشأت هذا الموقع ليساعد الناس على تنظيم يومهم والتقرب إلى الله.
+                🤲 أؤمن بأن النجاح الحقيقي هو التوازن بين الدنيا والآخرة.
+            </p>
+            
+            <!-- المهارات -->
+           <!-- المهارات -->
+<h3 class="skills-title">مهاراتي</h3>
+
+<div class="skill">
+    <div class="skill-info">
+        <span class="skill-name">HTML / CSS</span>
+        <span class="skill-percent">90%</span>
+    </div>
+
+    <div class="skill-bar">
+        <div class="skill-fill html"></div>
+    </div>
+</div>
+
+
+<div class="skill">
+    <div class="skill-info">
+        <span class="skill-name">JavaScript</span>
+        <span class="skill-percent">75%</span>
+    </div>
+
+    <div class="skill-bar">
+        <div class="skill-fill js"></div>
+    </div>
+</div>
+
+
+<div class="skill">
+    <div class="skill-info">
+        <span class="skill-name">حفظ القرآن</span>
+        <span class="skill-percent">85%</span>
+    </div>
+
+    <div class="skill-bar">
+        <div class="skill-fill quran"></div>
+    </div>
+</div>
+
+    
+    <!-- إضافة أنيميشن -->
+    <style>
+        @keyframes fillBar {
+            from { width: 0; }
+            to { width: 90%; }
+        }
+    </style>
+</section>
+        <!-- صفحة الاتصال -->
+       <!-- صفحة التواصل المتطورة -->
+<!-- صفحة التواصل -->
+<section id="contact" class="page">
+
+<h2 class="section-title"><i class="fas fa-envelope"></i> تواصل معي</h2>
+
+<div class="contact-container" style="max-width: 800px; margin: 0 auto; background: white; border-radius: 40px; padding: 50px; box-shadow: 0 30px 50px rgba(43,75,59,0.2); border: 3px solid #ffd966;">
+
+<div style="text-align: center; margin-bottom: 40px;">
+
+<img src="images/hd_restoration_result_image.png"
+style="width:150px; height:150px; border-radius:50%; border:5px solid #2b4b3b; margin-bottom:20px;"
+alt="صورة عمار">
+
+<h3 style="font-size: 32px; color: #2b4b3b;">عمار حامد علي</h3>
+
+<p style="font-size: 18px; color: #666;">
+أنا هنا للرد على استفساراتك 💬
+</p>
+
+</div>
+
+<form id="contactForm">
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
+
+<div>
+<label style="display:block; margin-bottom:10px; font-size:18px; font-weight:bold; color:#2b4b3b;">الاسم</label>
+
+<input type="text" placeholder="أدخل اسمك"
+style="width:100%; padding:18px; border:3px solid #2b4b3b; border-radius:20px; font-size:16px;">
+</div>
+
+<div>
+<label style="display:block; margin-bottom:10px; font-size:18px; font-weight:bold; color:#2b4b3b;">البريد</label>
+
+<input type="email" placeholder="أدخل بريدك"
+style="width:100%; padding:18px; border:3px solid #2b4b3b; border-radius:20px; font-size:16px;">
+</div>
+
+</div>
+
+<div style="margin-bottom:20px;">
+
+<label style="display:block; margin-bottom:10px; font-size:18px; font-weight:bold; color:#2b4b3b;">الموضوع</label>
+
+<input type="text" placeholder="موضوع الرسالة"
+style="width:100%; padding:18px; border:3px solid #2b4b3b; border-radius:20px; font-size:16px;">
+
+</div>
+
+<div style="margin-bottom:30px;">
+
+<label style="display:block; margin-bottom:10px; font-size:18px; font-weight:bold; color:#2b4b3b;">الرسالة</label>
+
+<textarea rows="6" placeholder="اكتب رسالتك هنا..."
+style="width:100%; padding:18px; border:3px solid #2b4b3b; border-radius:20px; font-size:16px;"></textarea>
+
+</div>
+
+<button type="submit"
+style="width:100%; padding:20px; background:linear-gradient(135deg,#2b4b3b,#1d3529); color:white; border:none; border-radius:50px; font-size:24px; font-weight:bold; cursor:pointer; border:3px solid #ffd966;">
+
+<i class="fas fa-paper-plane"></i>
+إرسال الرسالة
+
+</button>
+
+</form>
+
+</div>
+
+<div class="contact-container"
+style="
+max-width:800px;
+margin:0 auto;
+
+background: linear-gradient(135deg,#0f1b4d,#2b1f5c,#1e6ed8);
+
+background-size:300% 300%;
+
+border-radius:40px;
+padding:50px;
+
+box-shadow:0 30px 50px rgba(0,0,0,0.4);
+
+border:3px solid #4da6ff;
+
+animation: gradientMove 8s ease infinite;
+">
+
+</section>
+        
+
+    <!-- زر العودة للأعلى -->
+    <button id="scrollTop" class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+
+<!-- صفحة مكتبة قصص الأنبياء والملائكة -->
+<section id="library" class="page">
+    <h2 class="section-title"><i class="fas fa-book-open"></i> مكتبة قصص الأنبياء  <i class="fas fa-star"></i></h2>
+    <div class="books-container">
+
+    <!-- ترتيب الأنبياء من آدم إلى محمد -->
+    <div id="prophetsContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+        <!-- هنا هتتحط الكاردات بالجافاسكريبت -->
+    </div>
+</div>
+
+<!-- نافذة القصة المنبثقة -->
+<div id="storyModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 1000; backdrop-filter: blur(5px);">
+    <div style="background: white; width: 80%; max-width: 800px; margin: 5% auto; padding: 30px; border-radius: 30px; border: 5px solid #ffd966; max-height: 80vh; overflow-y: auto; animation: slideUp 0.4s ease;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #ffd966; padding-bottom: 15px; margin-bottom: 20px;">
+            <h2 id="storyTitle" style="color: #2b4b3b; font-size: 32px; margin: 0;">عنوان القصة</h2>
+            <span onclick="closeStoryModal()" style="font-size: 40px; cursor: pointer; background: #2b4b3b; color: #ffd966; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">&times;</span>
+        </div>
+        <div id="storyContent" style="line-height: 2; font-size: 20px; color: #333; font-family: 'Amiri', serif;"></div>
+    </div>
+</div>
+
+
+ 
+
+
+
+    <script>
+
+
+
+
+
+
+
+window.addEventListener("scroll", function(){
+
+let elements = document.querySelectorAll(".span");
+
+elements.forEach(function(el){
+
+let position = el.getBoundingClientRect().top;
+let screen = window.innerHeight;
+
+if(position < screen - 100){
+
+el.classList.add("show");
+
+}
+
+});
+
+});
+
+
+
+
+      // ========== تهيئة الصفحة ==========
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('✅ تم تحميل الصفحة بنجاح');
+    
+    // تحميل الكتب في صفحة المكتبة
+    loadBooks();
+    
+    // تحديث الساعة
+    updateDigitalClock();
+    setInterval(updateDigitalClock, 1000);
+    
+    // تحديث مواقيت الصلاة
+    setTimeout(() => {
+        if (typeof updatePrayerTimes === 'function') {
+            updatePrayerTimes();
+        }
+    }, 500);
+    
+    // تحميل المدينة المحفوظة
+    const savedCity = localStorage.getItem('prayerCity');
+    const savedCountry = localStorage.getItem('prayerCountry');
+    
+    if (savedCity && document.getElementById('cityInput')) {
+        document.getElementById('cityInput').value = savedCity;
+    }
+    if (savedCountry && document.getElementById('countryInput')) {
+        document.getElementById('countryInput').value = savedCountry;
+    }
+    
+    // حفظ حالة checkbox للصلوات
+    document.querySelectorAll('.prayer-check input[type="checkbox"]').forEach(checkbox => {
+        const saved = localStorage.getItem(checkbox.id);
+        if (saved === 'true') {
+            checkbox.checked = true;
+        }
+        
+        checkbox.addEventListener('change', function() {
+            localStorage.setItem(this.id, this.checked);
+        });
+    });
+    
+    // تأثيرات الحركة للعناصر
+    startIntersectionObserver();
+});
+
+// ========== عناصر الصفحة ==========
+const menuToggle = document.getElementById('menuToggle');
+const sidebar = document.getElementById('sidebar');
+const closeBtn = document.getElementById('closeBtn');
+const content = document.getElementById('content');
+const navLinks = document.querySelectorAll('.nav-links li');
+const pages = document.querySelectorAll('.page');
+const scrollTop = document.getElementById('scrollTop');
+const themeToggle = document.getElementById('themeToggle');
+
+// متغيرات
+let currentTheme = 'day';
+
+// ========== فتح القائمة ==========
+if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+        sidebar.classList.add('active');
+        content.classList.add('shifted');
+    });
+}
+
+// ========== إغلاق القائمة ==========
+if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+        sidebar.classList.remove('active');
+        content.classList.remove('shifted');
+    });
+}
+
+// ========== إغلاق القائمة عند النقر خارجها ==========
+document.addEventListener('click', (e) => {
+    if (sidebar && !sidebar.contains(e.target) && menuToggle && !menuToggle.contains(e.target)) {
+        sidebar.classList.remove('active');
+        content.classList.remove('shifted');
+    }
+});
+
+// ========== التنقل بين الصفحات ==========
+window.navigateTo = function(pageId) {
+    pages.forEach(page => {
+        page.classList.remove('active-page');
+    });
+
+    const targetPage = document.getElementById(pageId);
+    if (targetPage) {
+        targetPage.classList.add('active-page');
+    }
+
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        const linkAnchor = link.querySelector('a');
+        if (linkAnchor && linkAnchor.getAttribute('href') === '#' + pageId) {
+            link.classList.add('active');
+        }
+    });
+
+    if (window.innerWidth <= 768 && sidebar) {
+        sidebar.classList.remove('active');
+        content.classList.remove('shifted');
+    }
+
+    // تشغيل أنيميشن عند التنقل
+    if (targetPage) {
+        targetPage.style.animation = 'none';
+        setTimeout(() => {
+            targetPage.style.animation = 'pageFade 0.8s ease';
+        }, 10);
+    }
+};
+
+// ========== إضافة حدث النقر لروابط القائمة ==========
+navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const href = link.querySelector('a').getAttribute('href');
+        const pageId = href.substring(1);
+        navigateTo(pageId);
+    });
+});
+
+// ========== زر العودة للأعلى ==========
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+        scrollTop.classList.add('show');
+    } else {
+        scrollTop.classList.remove('show');
+    }
+});
+
+if (scrollTop) {
+    scrollTop.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// ========== التبديل بين النهار والليل ==========
+if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+        if (currentTheme === 'day') {
+            document.documentElement.setAttribute('data-theme', 'night');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            currentTheme = 'night';
+            showNotification('🌙 تم تفعيل الوضع الليلي');
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            currentTheme = 'day';
+            showNotification('☀️ تم تفعيل الوضع النهاري');
+        }
+    });
+}
+
+// ========== تحديث الساعة الرقمية ==========
+function updateDigitalClock() {
+    const now = new Date();
+    
+    const timeStr = now.toLocaleTimeString('ar-EG', { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit' 
+    });
+    
+    const digitalClock = document.getElementById('digitalClock');
+    if (digitalClock) {
+        digitalClock.textContent = timeStr;
+    }
+    
+    const gregorianDate = now.toLocaleDateString('ar-EG', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+    });
+    
+    const gregorianEl = document.getElementById('gregorianDate');
+    if (gregorianEl) {
+        gregorianEl.textContent = gregorianDate;
+    }
+    
+    // التاريخ الهجري (تقريبي)
+    const hijriMonths = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+    const hijriDay = Math.floor(Math.random() * 30) + 1;
+    const hijriMonth = hijriMonths[Math.floor(Math.random() * 12)];
+    const hijriYear = 1445;
+    
+    const hijriEl = document.getElementById('hijriDate');
+    if (hijriEl) {
+        hijriEl.textContent = `${hijriDay} ${hijriMonth} ${hijriYear}هـ`;
+    }
+}
+
+// ========== دالة عرض الإشعارات ==========
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #2b4b3b, #1d3529);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 50px;
+        font-size: 18px;
+        border: 3px solid #ffd966;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        z-index: 9999;
+        animation: notificationSlide 0.5s ease;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'notificationSlideOut 0.5s ease';
+        setTimeout(() => {
+            notification.remove();
+        }, 500);
+    }, 3000);
+}
+
+// ========== عداد الأذكار ==========
+window.incrementCounter = function(btn) {
+    const counter = btn.parentElement.querySelector('.counter-num');
+    let count = parseInt(counter.textContent);
+    
+    if (count < 100) {
+        count++;
+        counter.textContent = count;
+        
+        if (count === 100) {
+            btn.parentElement.parentElement.style.backgroundColor = '#d4edda';
+            setTimeout(() => {
+                btn.parentElement.parentElement.style.backgroundColor = '';
+            }, 500);
+        }
+    }
+};
+
+// ========== تحديث مواقيت الصلاة ==========
+window.updatePrayerTimes = function(event) {
+    if (event) event.preventDefault();
+    
+    const city = document.getElementById('cityInput')?.value || 'دمياط';
+    const country = document.getElementById('countryInput')?.value || 'مصر';
+    
+    const button = event?.currentTarget;
+    if (button) {
+        button.style.transform = 'scale(0.95)';
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التحديث...';
+    }
+    
+    setTimeout(() => {
+        // محاكاة أوقات الصلاة
+        const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+        const baseHours = [4, 11, 15, 17, 18];
+        const baseMinutes = [15, 48, 20, 15, 45];
+        
+        prayers.forEach((prayer, index) => {
+            const element = document.getElementById(`${prayer}-time`);
+            if (element) {
+                let hour = baseHours[index];
+                let minute = baseMinutes[index];
+                
+                const cityHash = (city.length + country.length + index) % 60;
+                minute = (minute + cityHash) % 60;
+                
+                const period = hour < 12 ? 'ص' : 'م';
+                const displayHour = hour > 12 ? hour - 12 : hour;
+                
+                element.style.transform = 'scale(1.2)';
+                element.style.color = '#ffd966';
+                
+                setTimeout(() => {
+                    element.textContent = `${displayHour}:${minute.toString().padStart(2, '0')} ${period}`;
+                    element.style.transform = 'scale(1)';
+                    element.style.color = '';
+                }, 300);
+            }
+        });
+        
+        updateNextPrayer();
+        
+        if (button) {
+            setTimeout(() => {
+                button.style.transform = '';
+                button.innerHTML = '<i class="fas fa-search"></i> تحديث';
+                
+                button.style.background = '#28a745';
+                setTimeout(() => {
+                    button.style.background = '';
+                }, 500);
+            }, 1000);
+        }
+        
+        localStorage.setItem('prayerCity', city);
+        localStorage.setItem('prayerCountry', country);
+        
+        showNotification('تم تحديث مواقيت الصلاة بنجاح لمدينة ' + city);
+    }, 1500);
+};
+
+// ========== تحديث الصلاة القادمة ==========
+function updateNextPrayer() {
+    const prayers = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+    const times = [
+        document.getElementById('fajr-time')?.textContent || '04:15 ص',
+        document.getElementById('dhuhr-time')?.textContent || '11:48 ص',
+        document.getElementById('asr-time')?.textContent || '03:20 م',
+        document.getElementById('maghrib-time')?.textContent || '05:15 م',
+        document.getElementById('isha-time')?.textContent || '06:45 م'
+    ];
+    
+    const now = new Date();
+    const currentHour = now.getHours();
+    const currentMinute = now.getMinutes();
+    
+    let nextPrayerIndex = 0;
+    let minDiff = Infinity;
+    
+    for (let i = 0; i < times.length; i++) {
+        const timeParts = times[i].match(/(\d+):(\d+)\s(ص|م)/);
+        if (!timeParts) continue;
+        
+        let hour = parseInt(timeParts[1]);
+        const minute = parseInt(timeParts[2]);
+        const period = timeParts[3];
+        
+        if (period === 'م' && hour < 12) hour += 12;
+        if (period === 'ص' && hour === 12) hour = 0;
+        
+        const prayerTime = new Date();
+        prayerTime.setHours(hour, minute, 0);
+        
+        if (prayerTime > now) {
+            const diff = prayerTime - now;
+            if (diff < minDiff) {
+                minDiff = diff;
+                nextPrayerIndex = i;
+            }
+        }
+    }
+    
+    const nextPrayerElement = document.getElementById('next-prayer-name');
+    const nextTimeElement = document.getElementById('next-prayer-time');
+    
+    if (nextPrayerElement && nextTimeElement) {
+        nextPrayerElement.style.transform = 'scale(1.2)';
+        nextTimeElement.style.transform = 'scale(1.2)';
+        
+        setTimeout(() => {
+            nextPrayerElement.textContent = prayers[nextPrayerIndex];
+            nextTimeElement.textContent = times[nextPrayerIndex];
+            
+            nextPrayerElement.style.transform = '';
+            nextTimeElement.style.transform = '';
+        }, 300);
+    }
+}
+
+// ========== نموذج الاتصال ==========
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = this.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        
+        btn.innerHTML = '✓ تم الإرسال';
+        btn.style.background = '#28a745';
+        
+        setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.style.background = '';
+            this.reset();
+            showNotification('تم إرسال رسالتك بنجاح');
+        }, 3000);
+    });
+}
+
+// ========== تحديث الوقت كل دقيقة ==========
+setInterval(updateNextPrayer, 60000);
+
+// ========== تأثيرات الحركة للعناصر ==========
+function startIntersectionObserver() {
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.timeline-item, .dua-card, .fiqh-card, .tips-category, .book-card, .zekr-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+    });
+}
+
+// ========== منع الروابط من التحميل ==========
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', e => e.preventDefault());
+});
+
+// ========== تغيير حجم الشاشة ==========
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+        if (sidebar && sidebar.classList.contains('active')) {
+            content.classList.add('shifted');
+        }
+    } else {
+        content.classList.remove('shifted');
+    }
+});
+
+// ========== إضافة تأثيرات hover للبطاقات ==========
+document.querySelectorAll('.prayer-card').forEach((card, index) => {
+    const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+    if (index < prayers.length) {
+        card.setAttribute('data-prayer', prayers[index]);
+    }
+    
+    card.addEventListener('click', function() {
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            this.style.transform = '';
+        }, 200);
+    });
+});
+
+// ========== تحميل الكتب في صفحة المكتبة ==========
+function loadBooks() {
+    const booksContainer = document.getElementById('booksContainer');
+    if (!booksContainer) return;
+    
+    const booksHTML = `
+        <!-- كتاب 1: آدم عليه السلام -->
+        <div class="book-card" onclick="openBook('adam')">
+            <div class="book-cover"><i class="fas fa-leaf"></i></div>
+            <div class="book-info">
+                <h5 class="book-title">آدم عليه السلام</h5>
+                <span class="book-category">أبو البشر</span>
+                <p class="book-description">قصة خلق آدم عليه السلام، سجود الملائكة له، إبليس يرفض، قصة الخروج من الجنة، والتوبة النصوح.</p>
+                <div class="book-meta"><span><i class="fas fa-file-alt"></i> 5 صفحات</span><span><i class="fas fa-bookmark"></i> مكتمل</span></div>
+                <button class="book-btn" onclick="event.stopPropagation(); openBook('adam')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+            </div>
+        </div>
+
+        <!-- كتاب 2: نوح عليه السلام -->
+        <div class="book-card" onclick="openBook('noah')">
+            <div class="book-cover"><i class="fas fa-ship"></i></div>
+            <div class="book-info">
+                <h5 class="book-title">نوح عليه السلام</h5>
+                <span class="book-category">أول العزم من الرسل</span>
+                <p class="book-description">950 سنة من الدعوة، بناء السفينة، الطوفان العظيم، ومن آمن ومن كفر. قصة الصبر في تبليغ الرسالة.</p>
+                <div class="book-meta"><span><i class="fas fa-file-alt"></i> 6 صفحات</span><span><i class="fas fa-bookmark"></i> مكتمل</span></div>
+                <button class="book-btn" onclick="event.stopPropagation(); openBook('noah')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+            </div>
+        </div>
+
+        <!-- كتاب 3: إبراهيم عليه السلام -->
+        <div class="book-card" onclick="openBook('ibrahim')">
+            <div class="book-cover"><i class="fas fa-star"></i></div>
+            <div class="book-info">
+                <h5 class="book-title">إبراهيم عليه السلام</h5>
+                <span class="book-category">خليل الرحمن</span>
+                <p class="book-description">قصة تحطيم الأصنام، النار التي أصبحت برداً وسلاماً، بناء الكعبة، وذبح إسماعيل وفديته بذبح عظيم.</p>
+                <div class="book-meta"><span><i class="fas fa-file-alt"></i> 7 صفحات</span><span><i class="fas fa-bookmark"></i> مكتمل</span></div>
+                <button class="book-btn" onclick="event.stopPropagation(); openBook('ibrahim')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+            </div>
+        </div>
+
+        <!-- كتاب 4: موسى عليه السلام -->
+        <div class="book-card" onclick="openBook('moses')">
+            <div class="book-cover"><i class="fas fa-water"></i></div>
+            <div class="book-info">
+                <h5 class="book-title">موسى عليه السلام</h5>
+                <span class="book-category">كليم الله</span>
+                <p class="book-description">ولادته في عام القتل، التابوت في اليم، قتل القبطي، الخروج إلى مدين، العصا واليد البيضاء، مواجهة فرعون، وانشقاق البحر.</p>
+                <div class="book-meta"><span><i class="fas fa-file-alt"></i> 8 صفحات</span><span><i class="fas fa-bookmark"></i> مكتمل</span></div>
+                <button class="book-btn" onclick="event.stopPropagation(); openBook('moses')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+            </div>
+        </div>
+
+        <!-- كتاب 5: عيسى عليه السلام -->
+        <div class="book-card" onclick="openBook('jesus')">
+            <div class="book-cover"><i class="fas fa-dove"></i></div>
+            <div class="book-info">
+                <h5 class="book-title">عيسى عليه السلام</h5>
+                <span class="book-category">روح الله وكلمته</span>
+                <p class="book-description">ولادته من مريم البتول، يكلم الناس في المهد، يخلق من الطين طيراً، المائدة من السماء، ورفعه إلى السماء.</p>
+                <div class="book-meta"><span><i class="fas fa-file-alt"></i> 6 صفحات</span><span><i class="fas fa-bookmark"></i> مكتمل</span></div>
+                <button class="book-btn" onclick="event.stopPropagation(); openBook('jesus')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+            </div>
+        </div>
+
+        <!-- كتاب 6: محمد ﷺ -->
+        <div class="book-card" onclick="openBook('muhammad')">
+            <div class="book-cover"><i class="fas fa-mosque"></i></div>
+            <div class="book-info">
+                <h5 class="book-title">محمد ﷺ</h5>
+                <span class="book-category">خاتم الأنبياء</span>
+                <p class="book-description">مولده في عام الفيل، نشأته يتيماً، زواجه من خديجة، نزول الوحي، الهجرة، الغزوات، فتح مكة، وحجة الوداع.</p>
+                <div class="book-meta"><span><i class="fas fa-file-alt"></i> 10 صفحات</span><span><i class="fas fa-bookmark"></i> مكتمل</span></div>
+                <button class="book-btn" onclick="event.stopPropagation(); openBook('muhammad')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+            </div>
+        </div>
+    `;
+    
+    booksContainer.innerHTML = booksHTML;
+}
+
+// ========== بيانات القصص ==========
+const storiesData = {
+    adam: {
+        title: "آدم عليه السلام - أبو البشر",
+        content: '<p class="quran-verse">﴿ إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَ ۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ ﴾</p><p>خلق الله آدم عليه السلام بيده من طين الأرض، ونفخ فيه من روحه، وأسجد له الملائكة جميعاً إلا إبليس أبى واستكبر وكان من الكافرين.</p><p>أسكن الله آدم الجنة هو وزوجته حواء، وأباح لهما كل شيء إلا شجرة واحدة. لكن الشيطان وسوس لهما فأكلا من الشجرة فعصيا الله ثم تابا فتاب الله عليهما.</p><p>أهبط الله آدم وحواء إلى الأرض ليعمراها ويعبدا الله. عاش آدم 1000 سنة، وتعلم الزراعة والبناء، وتزوج وولد له أولاده وتناسلت البشرية.</p><p>قصة آدم تعلمنا أن التوبة مقبولة، وأن الكبرياء (مثل إبليس) هي سبب الهلاك، وأن الإنسان خليفة الله في الأرض.</p>'
+    },
+    noah: {
+        title: "نوح عليه السلام - أول العزم من الرسل",
+        content: '<p class="quran-verse">﴿ وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِ إِنِّي لَكُمْ نَذِيرٌ مُّبِينٌ ﴾</p><p>دعا نوح قومه 950 سنة يدعوهم لعبادة الله وحده، لكنهم كذبوه واستهزأوا به. وكان كلما دعاهم ازدادوا فراراً.</p><p>أوحى الله لنوح أن يصنع سفينة، وكان قومه يسخرون منه ويقولون: يترك النبوة ويصبح نجاراً! وكان يرد: إن تسخروا منا اليوم فسنسخر منكم غداً.</p><p>جاء أمر الله وفار التنور، فحمل نوح في السفينة من آمن معه وزوجاً من كل نوع. وكان عدد من آمن قليلاً. واغرق الله من كفر ومنهم ابن نوح الذي ظن أن الجبل سينجيه.</p><p>استقرت السفينة على الجودي، ونادى نوح ربه: ربي إن ابني من أهلي. قال الله: إنه ليس من أهلك، إنه عمل غير صالح. وتاب نوح واستغفر.</p>'
+    },
+    ibrahim: {
+        title: "إبراهيم عليه السلام - خليل الرحمن",
+        content: '<p class="quran-verse">﴿ وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ أَرِنِي كَيْفَ تُحْيِي الْمَوْتَىٰ ۖ قَالَ أَوَلَمْ تُؤْمِن ۖ قَالَ بَلَىٰ وَلَـٰكِن لِّيَطْمَئِنَّ قَلْبِي ﴾</p><p>ولد إبراهيم في زمن النمرود، وكان قومه يعبدون الأصنام والكواكب. رأى إبراهيم كوكباً فقال هذا ربي، فلما أفل قال لا أحب الآفلين، هكذا أقام الحجة على قومه.</p><p>كسر إبراهيم أصنام قومه إلا كبيرهم، فلما غضبوا قال: بل فعله كبيرهم هذا فاسألوهم إن كانوا ينطقون. فرجعوا إلى أنفسهم ثم عادوا لكفرهم.</p><p>ألقوه في النار، فقال: حسبي الله ونعم الوكيل. فقال الله: يا نار كوني برداً وسلاماً على إبراهيم. فلم تحرقه النار.</p><p>هاجر إبراهيم إلى الشام ومصر، ورزقه الله إسماعيل وإسحاق. أمره الله بذبح ابنه إسماعيل، فاستسلما جميعاً، فلما أسلما وتله للجبين ناداه ربه: قد صدقت الرؤيا وفديناه بذبح عظيم.</p>'
+    },
+    moses: {
+        title: "موسى عليه السلام - كليم الله",
+        content: '<p class="quran-verse">﴿ وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا ﴾</p><p>ولد موسى في عام يقتل فيه فرعون أبناء بني إسرائيل. ألهمت أمه أن تضعه في التابوت وتلقيه في اليم، فالتقطه آل فرعون وتربى في قصره.</p><p>كبر موسى وقتل رجلاً قبطياً خطأً، فهرب إلى مدين. هناك سقى للمرأتين وقابل شعيباً وتزوج ابنته ومكث عنده 10 سنين.</p><p>في طريق عودته إلى مصر، رأى ناراً في جانب الطور، فناداه الله: إني أنا ربك، وأعطاه معجزتين: العصا تتحول ثعباناً، واليد تخرج بيضاء من غير سوء.</p><p>ذهب موسى لفرعون يدعوه، لكنه تجبر وادعى الألوهية. فأرسل الله عليهم الطوفان والجراد والقمل والضفادع والدم، لكنهم استكبروا.</p><p>خرج موسى بقومه ليلاً، فلحق بهم فرعون وجنوده. انشق البحر ومر موسى وقومه، ثم أغرق الله فرعون وجنوده وهم ينظرون.</p>'
+    },
+    jesus: {
+        title: "عيسى عليه السلام - روح الله وكلمته",
+        content: '<p class="quran-verse">﴿ إِذْ قَالَتِ الْمَلَائِكَةُ يَا مَرْيَمُ إِنَّ اللَّهَ يُبَشِّرُكِ بِكَلِمَةٍ مِّنْهُ اسْمُهُ الْمَسِيحُ عِيسَى ابْنُ مَرْيَمَ ﴾</p><p>كانت مريم عليها السلام في المحراب تتعبد، فجاءها جبريل ونفخ في جيب قميصها فحملت بعيسى بإذن الله.</p><p>لما وضعته أتت به قومها، فقالوا: يا مريم لقد جئت شيئاً فرياً. فأشارت إليه، فقال وهو في المهد: إني عبد الله آتاني الكتاب وجعلني نبياً.</p><p>آتاه الله المعجزات: يخلق من الطين كهيئة الطير فينفخ فيه فيكون طيراً بإذن الله، ويبرئ الأكمه والأبرص، ويحيي الموتى بإذن الله.</p><p>دعا الحواريين لنصرة دين الله، فآمنوا به. لكن بني إسرائيل كفروا به وحاولوا قتله، فرفعه الله إليه وطهره من الذين كفروا.</p>'
+    },
+    muhammad: {
+        title: "محمد ﷺ - خاتم الأنبياء",
+        content: '<p class="quran-verse">﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ ﴾</p><p>ولد محمد بن عبد الله في مكة عام الفيل. توفي أبوه قبل ولادته، وأمه آمنة توفيت وعمره 6 سنوات، فكفله جده عبد المطلب ثم عمه أبو طالب.</p><p>عرف بالصادق الأمين، تزوج خديجة بنت خويلد وعمره 25 سنة. كان يتعبد في غار حراء، فنزل عليه جبريل بقوله: اقرأ.</p><p>دعا سراً 3 سنوات ثم جهر بالدعوة، فآذاه المشركون. هاجر إلى المدينة بعد مؤامرة قتله، وبنى الدولة الإسلامية.</p><p>غزواته: بدر (انتصار المسلمين)، أحد (استشهاد حمزة)، الخندق (حفر الخندق)، فتح مكة (دخلها فاتحاً وعفا عن أهلها).</p><p>حجة الوداع: خطب خطبته العظيمة، ونزلت آية: اليوم أكملت لكم دينكم. توفي بعدها وعمره 63 سنة في المدينة.</p>'
+    }
+};
+
+// ========== دالة فتح الكتاب ==========
+function openBook(bookId) {
+    console.log('فتح كتاب:', bookId);
+    const story = storiesData[bookId];
+    if (!story) {
+        console.log('الكتاب غير موجود');
+        return;
+    }
+    
+    const storyTitle = document.getElementById('storyTitle');
+    const storyContent = document.getElementById('storyContent');
+    const storyModal = document.getElementById('storyModal');
+    
+    if (storyTitle && storyContent && storyModal) {
+        storyTitle.textContent = story.title;
+        storyContent.innerHTML = story.content;
+        storyModal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+}
+
+// ========== دالة إغلاق النافذة ==========
+function closeStoryModal() {
+    const storyModal = document.getElementById('storyModal');
+    if (storyModal) {
+        storyModal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+}
+
+// ========== إغلاق النافذة عند النقر خارج المحتوى ==========
+window.onclick = function(event) {
+    const modal = document.getElementById('storyModal');
+    if (event.target === modal) {
+        closeStoryModal();
+    }
+};
+
+// ========== إضافة استجابة لمفتاح ESC ==========
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeStoryModal();
+    }
+});
+
+console.log('🌟 موقع "يومي مع الله" جاهز تماماً!');
+
+
+
+  // ترتيب الأنبياء بالكامل من آدم إلى محمد
+    const prophetsData = [
+        { id: 'adam', name: 'آدم عليه السلام', title: 'أبو البشر', icon: 'fa-leaf', 
+          description: 'أول الخلق وأبو البشر، خلقه الله بيده من طين، ونفخ فيه من روحه، وأسجد له الملائكة، وعاش في الجنة ثم هبط إلى الأرض.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَ ۖ خَلَقَهُ مِن تُرَابٍ ثُمَّ قَالَ لَهُ كُن فَيَكُونُ ﴾</p><p>خلق الله آدم عليه السلام بيده من طين الأرض، ونفخ فيه من روحه، وأسجد له الملائكة جميعاً إلا إبليس أبى واستكبر وكان من الكافرين.</p><p>أسكن الله آدم الجنة هو وزوجته حواء، وأباح لهما كل شيء إلا شجرة واحدة. لكن الشيطان وسوس لهما فأكلا من الشجرة فعصيا الله ثم تابا فتاب الله عليهما.</p><p>أهبط الله آدم وحواء إلى الأرض ليعمراها ويعبدا الله. عاش آدم 1000 سنة، وتعلم الزراعة والبناء، وتزوج وولد له أولاده وتناسلت البشرية.</p><p>قصة آدم تعلمنا أن التوبة مقبولة، وأن الكبرياء (مثل إبليس) هي سبب الهلاك، وأن الإنسان خليفة الله في الأرض.</p>' },
+        
+        { id: 'idris', name: 'إدريس عليه السلام', title: 'الصديق النبي', icon: 'fa-star', 
+          description: 'أول من خط بالقلم وخاط الثياب، رفعه الله مكاناً علياً، وكان صديقاً نبياً.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَاذْكُرْ فِي الْكِتَابِ إِدْرِيسَ ۚ إِنَّهُ كَانَ صِدِّيقًا نَّبِيًّا * وَرَفَعْنَاهُ مَكَانًا عَلِيًّا ﴾</p><p>إدريس عليه السلام هو نبي من أنبياء الله، كان بعد آدم وقبل نوح. كان صديقاً نبياً، وأول من خط بالقلم، وأول من خاط الثياب ولبس المخيط.</p><p>كان كثير الذكر والدعاء، رفعه الله مكاناً علياً، وذكره في القرآن بالثناء. قيل إنه رفع إلى السماء الرابعة.</p>' },
+        
+        { id: 'noah', name: 'نوح عليه السلام', title: 'أول العزم من الرسل', icon: 'fa-ship', 
+          description: 'لبث في قومه 950 سنة يدعوهم لعبادة الله، فكذبوه فأمره الله ببناء السفينة وأغرق الكافرين.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِه أن أنذر قومك من قبل ان يأتيهم عذاب أليم  ﴾</p><p>دعا نوح قومه 950 سنة يدعوهم لعبادة الله وحده، لكنهم كذبوه واستهزأوا به. وكان كلما دعاهم ازدادوا فراراً.</p><p>أوحى الله لنوح أن يصنع سفينة، وكان قومه يسخرون منه ويقولون: يترك النبوة ويصبح نجاراً! وكان يرد: إن تسخروا منا اليوم فسنسخر منكم غداً.</p><p>جاء أمر الله وفار التنور، فحمل نوح في السفينة من آمن معه وزوجاً من كل نوع. وكان عدد من آمن قليلاً. واغرق الله من كفر ومنهم ابن نوح الذي ظن أن الجبل سينجيه.</p><p>استقرت السفينة على الجودي، ونادى نوح ربه: ربي إن ابني من أهلي. قال الله: إنه ليس من أهلك، إنه عمل غير صالح. وتاب نوح واستغفر.</p>' },
+        
+        { id: 'hud', name: 'هود عليه السلام', title: 'نبي عاد', icon: 'fa-wind', 
+          description: 'أرسل إلى قوم عاد الذين آتاهم الله قوة وارتفاعاً، فكذبوه فأهلكهم الله بريح صرصر عاتية.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِلَىٰ عَادٍ أَخَاهُمْ هُودًا ۗ قَالَ يَا قَوْمِ اعْبُدُوا اللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُ ۖ أَفَلَا تَتَّقُونَ ﴾</p><p>أرسل الله هوداً إلى قوم عاد، وكانوا أقوياء البنيان، طوال القامة، آتاهم الله قوة وبأساً، فاستكبروا في الأرض وقالوا من أشد منا قوة.</p><p>دعاهم هود إلى عبادة الله وحده وترك الأصنام التي كانوا يعبدونها، فقالوا: إنا لنراك في سفاهة وإنا لنظنك من الكاذبين.</p><p>أصر القوم على كفرهم وتكذيبهم، فأرسل الله عليهم ريحاً صرصراً عاتية دمرت كل شيء، وأهلكت قوم عاد، ونجا الله هوداً والذين آمنوا معه.</p>' },
+        
+        { id: 'salih', name: 'صالح عليه السلام', title: 'نبي ثمود', icon: 'fa-mountain', 
+          description: 'أرسل إلى قوم ثمود الذين كانوا ينحتون البيوت من الجبال، فأتاهم الله ناقة كآية فكذبوه وعقروها.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِلَىٰ ثَمُودَ أَخَاهُمْ صَالِحًا ۗ قَالَ يَا قَوْمِ اعْبُدُوا اللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُ ﴾</p><p>أرسل الله صالحاً إلى قوم ثمود، وكانوا قوماً جبارين ينحتون البيوت في الجبال آمين. دعاهم إلى عبادة الله وحده، فطلبوا منه آية ليصدقوه.</p><p>أخرج الله لهم ناقة من الصخر معجزة، وأمرهم أن لا يمسوها بسوء، ولكنهم كذبوه وعقروا الناقة، فكانت سبب هلاكهم.</p><p>أخذتهم الصيحة وهم في دارهم جاثمين، ونجا الله صالحاً والذين آمنوا معه.</p>' },
+        
+        { id: 'ibrahim', name: 'إبراهيم عليه السلام', title: 'خليل الرحمن', icon: 'fa-star', 
+          description: 'أبو الأنبياء، حطم الأصنام، ألقي في النار فكانت برداً وسلاماً، بنى الكعبة مع إسماعيل.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِذْ قَالَ إِبْرَاهِيمُ رَبِّ أَرِنِي كَيْفَ تُحْيِي الْمَوْتَىٰ ۖ قَالَ أَوَلَمْ تُؤْمِن ۖ قَالَ بَلَىٰ وَلَـٰكِن لِّيَطْمَئِنَّ قَلْبِي ﴾</p><p>ولد إبراهيم في زمن النمرود، وكان قومه يعبدون الأصنام والكواكب. رأى إبراهيم كوكباً فقال هذا ربي، فلما أفل قال لا أحب الآفلين، هكذا أقام الحجة على قومه.</p><p>كسر إبراهيم أصنام قومه إلا كبيرهم، فلما غضبوا قال: بل فعله كبيرهم هذا فاسألوهم إن كانوا ينطقون. فرجعوا إلى أنفسهم ثم عادوا لكفرهم.</p><p>ألقوه في النار، فقال: حسبي الله ونعم الوكيل. فقال الله: يا نار كوني برداً وسلاماً على إبراهيم. فلم تحرقه النار.</p><p>هاجر إبراهيم إلى الشام ومصر، ورزقه الله إسماعيل وإسحاق. أمره الله بذبح ابنه إسماعيل، فاستسلما جميعاً، فلما أسلما وتله للجبين ناداه ربه: قد صدقت الرؤيا وفديناه بذبح عظيم.</p><p>بنى إبراهيم الكعبة مع إسماعيل، ودعا ربه أن يبعث في ذريته رسولاً منهم. فكان محمد ﷺ.</p>' },
+        
+        { id: 'lut', name: 'لوط عليه السلام', title: 'النبي المهاجر', icon: '', 
+          description: 'أرسل إلى قوم سدوم الذين كانوا يأتون الفاحشة، فدعاهم فكذبوه فأمطر الله عليهم حجارة من سجيل.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَلُوطًا إِذْ قَالَ لِقَوْمِهِ أَتَأْتُونَ الْفَاحِشَةَ مَا سَبَقَكُم بِهَا مِنْ أَحَدٍ مِّنَ الْعَالَمِينَ ﴾</p><p>لوط عليه السلام ابن أخ إبراهيم، هاجر معه ثم أرسله الله إلى قوم سدوم وعمورة الذين كانوا يأتون الفاحشة مع الذكور دون النساء.</p><p>دعاهم إلى عبادة الله وترك المنكرات، فكذبوه وهددوه بالطرد. جاءته الملائكة في صورة ضيوف، ففرح بهم وخاف عليهم من قومه.</p><p>جاء قومه يهرعون إليه يريدون أضيافه، فعرض عليهم بناته للزواج، فلم يقبلوا. أخبرته الملائكة أنه مرسل لعذابهم، فأمر بالخروج ليلاً بأهله إلا امرأته.</p><p>أمطر الله على قومه حجارة من سجيل، وجعل عاليها سافلها، وجعلها آية للعالمين.</p>' },
+        
+        { id: 'ismail', name: 'إسماعيل عليه السلام', title: 'أبو العرب', icon: 'fa-kaaba', 
+          description: 'ابن إبراهيم من هاجر، الذبيح على الراجح، ساعد أباه في بناء الكعبة، وأقام بمكة.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ ربنا تقبل منا ﴾</p><p>إسماعيل عليه السلام هو ابن إبراهيم من هاجر، ولد في فلسطين ثم انتقل مع أمه إلى مكة. تركها إبراهيم بواد غير ذي زرع، فتفجرت بئر زمزم وسكنت قبيلة جرهم.</p><p>كان الذبيح على الراجح، ففداه الله بذبح عظيم. بنى الكعبة مع أبيه إبراهيم، ورفعا قواعد البيت يدعوان ربهما أن يتقبل منهما.</p><p>اشتهر بالصبر والصدق، وكان يأمر أهله بالصلاة والزكاة، وكان عند ربه مرضياً.</p>' },
+        
+        { id: 'ishaq', name: 'إسحاق عليه السلام', title: 'أبو الأنبياء', icon: '', 
+          description: 'ابن إبراهيم من سارة، بشره الله به على الكبر، ومن ذريته يعقوب ويوسف وموسى وعيسى.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَوَهَبْنَا لَهُ إِسْحَاقَ وَيَعْقُوبَ ۚ كُلًّا هَدَيْنَا ﴾</p><p>إسحاق عليه السلام هو ابن إبراهيم من زوجته سارة، بشره الله به على الكبر، فكان من الأنبياء الصالحين. باركه الله وجعل في ذريته النبوة.</p><p>كان إسحاق نبياً كريماً، ورث النبوة عن أبيه، وولد له يعقوب الذي كان أبا للأسباط.</p>' },
+        
+        { id: 'yaqub', name: 'يعقوب عليه السلام', title: 'إسرائيل', icon: 'fa-heart-broken', 
+          description: 'ابن إسحاق، وأبو يوسف، عاش فراق يوسف سنين طويلة حتى ابيضت عيناه من الحزن.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِذْ قَالَ يُوسُفُ لِأَبِيهِ يَا أَبَتِ إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ رَأَيْتُهُمْ لِي سَاجِدِينَ ﴾</p><p>يعقوب عليه السلام هو ابن إسحاق، وأبو يوسف، ويعرف بإسرائيل، وبنوه هم الأسباط. كان صابراً على فراق يوسف حتى ابيضت عيناه من الحزن.</p><p>كان نبياً كريماً، عاش مع أولاده ورزق بيوسف الذي كان أحب أولاده إليه، فحسده إخوته وألقوه في الجب، فصبر يعقوب حتى رد الله إليه يوسف.</p>' },
+        
+        { id: 'yusuf', name: 'يوسف عليه السلام', title: 'الصديق', icon: 'fa-moon', 
+          description: 'أحسن القصص، من الرؤيا إلى الجب إلى العز في مصر، وعفافه عن امرأة العزيز.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ لَقَدْ كَانَ فِي يُوسُفَ وَإِخْوَتِهِ آيَاتٌ لِّلسَّائِلِينَ ﴾</p><p>يوسف بن يعقوب بن إسحاق بن إبراهيم عليهم السلام. رأى رؤيا وهو صغير: إني رأيت أحد عشر كوكباً والشمس والقمر لي ساجدين. قصها على أبيه فخاف عليه من حسد إخوته.</p><p>حسده إخوته وألقوه في الجب، ثم مرت به قافلة فاستخرجوه وباعوه في مصر بثمن بخس. اشتراه عزيز مصر وأوصى امرأته بإكرامه.</p><p>راوته امرأة العزيز عن نفسه فاستعصم بالله، فدبرت مكيدة وسجنته. في السجن دعا إلى الله وفسر الأحلام.</p><p>خرج من السجن وأصبح عزيز مصر على خزائنها. جاءه إخوته في سنة القحط فتعرف إليهم وعفا عنهم، وجاء بأبيه وأهله إلى مصر. تحققَت رؤياه عندما سجد له أبواه وإخوته.</p>' },
+        
+        { id: 'ayub', name: 'أيوب عليه السلام', title: 'الصابر', icon: 'fa-hand-holding-heart', 
+          description: 'ابتلي في ماله وولده وجسده فصبر أحسن الصبر، ثم كشف الله ضره ورد عليه كل شيء.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُ أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ ﴾</p><p>كان أيوب عليه السلام من الأنبياء الصابرين، آتاه الله مالاً كثيراً وولداً، فابتلاه الله في ماله فذهب، وفي ولده فماتوا، وفي جسده بالمرض سنوات طويلة.</p><p>صبر أيوب أحسن الصبر، ولم ييأس من رحمة الله. كانت امرأته تخدم الناس لتأتي له بالطعام. قال له الشيطان: لو دعوت الله لشفاك، فقال: كم عافاني الله سنين في صحتي، أصبر له سنين في بلائي.</p><p>دعا ربه: إني مسني الضر وأنت أرحم الراحمين. فاستجاب له الله، وأمره أن يضرب برجله الأرض، فانبعث الماء فاغتسل وشرب، فشفاه الله وأذهب عنه المرض، وأعاده له ماله وولده وأهله.</p>' },
+        
+        { id: 'shuayb', name: 'شعيب عليه السلام', title: 'خطيب الأنبياء', icon: 'fa-weight-scale', 
+          description: 'أرسل إلى أهل مدين الذين كانوا يبخسون المكيال والميزان، فدعاهم فكذبوه فأخذتهم الصيحة.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِلَىٰ مَدْيَنَ أَخَاهُمْ شُعَيْبًا ۗ قَالَ يَا قَوْمِ اعْبُدُوا اللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُ ﴾</p><p>أرسل الله شعيباً إلى أهل مدين، وكانوا ينقصون المكيال والميزان ويبخسون الناس أشياءهم ويفسدون في الأرض.</p><p>دعاهم إلى عبادة الله وحده وإيفاء الكيل والميزان بالقسط، وعدم التعس في الأرض. فكذبوه واستهزأوا به، وقالوا له: أصلاتك تأمرك أن نترك ما يعبد آباؤنا.</p><p>لما أصر قومه على الكفر، دعا عليهم، فأصابتهم صيحة من السماء وهزة من الأرض، فأصبحوا في دارهم جاثمين. ونجا الله شعيباً والذين آمنوا معه.</p><p>سمي خطيب الأنبياء لفصاحته وبلاغته.</p>' },
+        
+        { id: 'moses', name: 'موسى عليه السلام', title: 'كليم الله', icon: 'fa-water', 
+          description: 'ولد في عام القتل، ألقته أمه في اليم، كلمه الله في الطور، أرسل إلى فرعون، وشق البحر.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا ﴾</p><p>ولد موسى في عام يقتل فيه فرعون أبناء بني إسرائيل. ألهمت أمه أن تضعه في التابوت وتلقيه في اليم، فالتقطه آل فرعون وتربى في قصره.</p><p>كبر موسى وقتل رجلاً قبطياً خطأً، فهرب إلى مدين. هناك سقى للمرأتين وقابل شعيباً وتزوج ابنته ومكث عنده 10 سنين.</p><p>في طريق عودته إلى مصر، رأى ناراً في جانب الطور، فناداه الله: إني أنا ربك، وأعطاه معجزتين: العصا تتحول ثعباناً، واليد تخرج بيضاء من غير سوء.</p><p>ذهب موسى لفرعون يدعوه، لكنه تجبر وادعى الألوهية. فأرسل الله عليهم الطوفان والجراد والقمل والضفادع والدم، لكنهم استكبروا.</p><p>خرج موسى بقومه ليلاً، فلحق بهم فرعون وجنوده. انشق البحر ومر موسى وقومه، ثم أغرق الله فرعون وجنوده وهم ينظرون.</p>' },
+        
+        { id: 'harun', name: 'هارون عليه السلام', title: 'النبي المتكلم', icon: 'fa-comments', 
+          description: 'أخو موسى، أرسله الله معه ليكون ردءاً له، وكان أفصح منه لساناً.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَوَهَبْنَا لَهُ مِن رَّحْمَتِنَا أَخَاهُ هَارُونَ نَبِيًّا ﴾</p><p>هارون عليه السلام هو أخو موسى، أرسله الله نبياً مع أخيه موسى ليكون ردءاً له، وكان أفصح من موسى لساناً.</p><p>بقي هارون مع قومه عندما ذهب موسى للقاء ربه، فصنع لهم السامري عجلاً فعبدوه، فأنكر عليهم وأنذرهم، وانتظر موسى ليرجع.</p><p>كان هارون نبياً صالحاً، توفي قبيل موسى عليه السلام.</p>' },
+        
+        { id: 'dawud', name: 'داود عليه السلام', title: 'النبي الملك', icon: 'fa-hammer', 
+          description: 'قتل جالوت، آتاه الله الملك والنبوة، وألان له الحديد، وآتاه الزبور.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَآتَيْنَا دَاوُودَ زَبُورًا ﴾</p><p>داود عليه السلام ملك من ملوك بني إسرائيل، قتل جالوت في صغره، ثم آتاه الله الملك والنبوة، وآتاه الزبور.</p><p>ألان الله له الحديد، وكان يصنع الدروع ويبيعها. سخر الله الجبال والطير تسبح معه. كان حسن الصوت، إذا قرأ الزبور تجتمع الإنس والجن والطير لسماع صوته.</p><p>كان يقوم نصف الليل ويصوم يوماً ويفطر يوماً. وكان يأكل من عمل يده. اشتهر بالعدل والحكمة.</p>' },
+        
+        { id: 'sulaiman', name: 'سليمان عليه السلام', title: 'الملك النبيل', icon: 'fa-crown', 
+          description: 'سخر الله له الريح والجن والشياطين، وعلم منطق الطير والنمل، وكان له ملك لا ينبغي لأحد من بعده.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَوَرِثَ سُلَيْمَانُ دَاوُودَ ۖ وَقَالَ يَا أَيُّهَا النَّاسُ عُلِّمْنَا مَنطِقَ الطَّيْرِ وَأُوتِينَا مِن كُلِّ شَيْءٍ ۖ إِنَّ هَٰذَا لَهُوَ الْفَضْلُ الْمُبِينُ ﴾</p><p>ورث سليمان ملك أبيه داود، وسخر الله له الريح تجري بأمره، والجن يعملون بين يديه، وعلم منطق الطير والحيوان.</p><p>سمع سليمان النملة تحذر قومها، فتبسم ضاحكاً من قولها. تفقد الطير فرأى الهدهد غائباً، فلما جاء أخبره عن مملكة سبأ وقوم يعبدون الشمس.</p><p>أرسل لبلقيس كتاباً يدعوها للإسلام، فأرسلت بهدية، فردها بقوة. ثم جاء بعرشها قبل أن يأتوا مسلمين بإذن الله، فلما رأته أسلمت.</p><p>مات سليمان وهو متكئ على عصاه، فمكث الجن يعملون حوله ولا يعلمون بموته حتى أكلت الأرضة عصاه فخر. فعلموا أنهم لو كانوا يعلمون الغيب ما لبثوا في العذاب المهين.</p>' },
+        
+        { id: 'ilyas', name: 'إلياس عليه السلام', title: 'النبي الداعي', icon: 'fa-cloud', 
+          description: 'أرسل إلى قومه في بعلبك الذين كانوا يعبدون صنماً اسمه بعل، فدعاهم فكذبوه.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِنَّ إِلْيَاسَ لَمِنَ الْمُرْسَلِينَ ﴾</p><p>بعث الله إلياس عليه السلام إلى قومه في بعلبك، وكانوا يعبدون صنماً اسمه بعل، فدعاهم إلى عبادة الله وحده وترك عبادة الأصنام.</p><p>قال لقومه: أَتَدْعُونَ بَعْلًا وَتَذَرُونَ أَحْسَنَ الْخَالِقِينَ. فكذبوه وهددوه، فدعا عليهم فحبس الله عنهم المطر، وآمن به بعضهم.</p><p>ذكر في القرآن بأنه من المرسلين، وأثنى عليه بالصالحين.</p>' },
+        
+        { id: 'alyasa', name: 'اليسع عليه السلام', title: 'النبي التابع', icon: 'fa-hand-sparkles', 
+          description: 'تابع دعوة إلياس وقاد قومه بعد رحيله، وكان من الأخيار.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَاذْكُرْ إِسْمَاعِيلَ وَالْيَسَعَ وَذَا الْكِفْلِ ۖ وَكُلٌّ مِّنَ الْأَخْيَارِ ﴾</p><p>اليسع عليه السلام نبي من أنبياء بني إسرائيل، تابع دعوة إلياس عليه السلام وآمن به، ثم خلفه بعد رفعه وقاد قومه إلى طريق الحق.</p><p>كان من الأخيار الذين أثنى الله عليهم في القرآن. آتاه الله النبوة والحكمة، ودعا قومه إلى عبادة الله وحده.</p>' },
+        
+        { id: 'dhulkifl', name: 'ذو الكفل عليه السلام', title: 'القاضي العادل', icon: 'fa-scale-balanced', 
+          description: 'كان قاضياً عادلاً في بني إسرائيل، تكفل أن يقضي بالحق ولا يغضب، فوفى بعهده.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَإِسْمَاعِيلَ وَإِدْرِيسَ وَذَا الْكِفْلِ ۖ كُلٌّ مِّنَ الصَّابِرِينَ ﴾</p><p>ذو الكفل عليه السلام نبي من أنبياء الله، قيل إنه ابن أيوب عليه السلام، وكان رجلاً صالحاً يقضي بالحق ولا يغضب.</p><p>روي أنه تكفل لبني إسرائيل أن يقضي بينهم بالحق ولا يغضب، فكان يسمى ذا الكفل لذلك. وكان يقوم الليل ويصوم النهار، وكان من الصابرين الأبرار.</p><p>أثنى الله عليه في القرآن مع إسماعيل وإدريس أنهم من الصابرين، وأدخلهم في رحمته.</p>' },
+        
+        { id: 'yunus', name: 'يونس عليه السلام', title: 'ذو النون', icon: 'fa-fish', 
+          description: 'خرج من قومه مغاضباً، فالتقمه الحوت، فنادى في الظلمات، فاستجاب الله له ونجاه.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَذَا النُّونِ إِذ ذَّهَبَ مُغَاضِبًا فَظَنَّ أَن لَّن نَّقْدِرَ عَلَيْهِ فَنَادَىٰ فِي الظُّلُمَاتِ أَن لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ ﴾</p><p>بعث الله يونس إلى قومه في نينوى، فدعاهم لعبادة الله وحده، فكذبوه وتمردوا، فخرج مغاضباً وظن أن الله لن يضيق عليه.</p><p>ركب سفينة في البحر، فلججت بهم وكادوا يغرقون، فاقترعوا ليلقوا أحدهم في البحر، فوقعت القرعة عليه ثلاثاً، فألقوه في البحر فالتقمه الحوت.</p><p>في بطن الحوت، في ظلمات البحر، نادى يونس ربه: لا إله إلا أنت سبحانك إني كنت من الظالمين. فاستجاب الله له ونجاه، وأمر الله الحوت فلفظه على الساحل، وأنبت عليه شجرة من يقطين. ثم عاد إلى قومه وقد آمنوا فمتعهم الله إلى حين.</p>' },
+        
+        { id: 'zakariya', name: 'زكريا عليه السلام', title: 'النبي الداعي', icon: 'fa-pray', 
+          description: 'دعا ربه أن يرزقه ولداً على الكبر، فبشر بيحيى، وكان كافل مريم.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ هُنَالِكَ دَعَا زَكَرِيَّا رَبَّهُ ۖ قَالَ رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ ﴾</p><p>زكريا عليه السلام نبي من أنبياء بني إسرائيل، وكان كافل مريم عليها السلام. دعا ربه أن يرزقه ولداً على الكبر، وكانت امرأته عاقراً.</p><p>بشرته الملائكة بيحيى، فكان آية من الله. وكان إذا دخل على مريم المحراب وجد عندها رزقاً، فكان يدعو ربه بخشوع.</p><p>كان زكريا من الصابرين، وورث النبوة ليحيى من بعده.</p>' },
+        
+        { id: 'yahya', name: 'يحيى عليه السلام', title: 'السيد الحصور', icon: 'fa-dove', 
+          description: 'ولد لزكريا على الكبر، آتاه الله الحكمة صبياً، وكان سيداً وحصوراً ونبياً.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ يَا يَحْيَىٰ خُذِ الْكِتَابَ بِقُوَّةٍ ۖ وَآتَيْنَاهُ الْحُكْمَ صَبِيًّا ﴾</p><p>يحيى عليه السلام هو ابن زكريا، ولد لأبوين شيخين عاقرين، آية من الله. آتاه الله الحكمة وهو صبي، وكان سيداً وحصوراً ونبياً من الصالحين.</p><p>كان شديداً في الحق لا يخاف في الله لومة لائم. استشهد يحيى عليه السلام قتله بعض بني إسرائيل ظلماً.</p>' },
+        
+        { id: 'jesus', name: 'عيسى عليه السلام', title: 'روح الله وكلمته', icon: 'fa-dove', 
+          description: 'ولد من مريم البتول بلا أب، وكلم الناس في المهد، وآتاه الله المعجزات، ورفعه إليه.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ إِذْ قَالَتِ الْمَلَائِكَةُ يَا مَرْيَمُ إِنَّ اللَّهَ يُبَشِّرُكِ بِكَلِمَةٍ مِّنْهُ اسْمُهُ الْمَسِيحُ عِيسَى ابْنُ مَرْيَمَ ﴾</p><p>كانت مريم عليها السلام في المحراب تتعبد، فجاءها جبريل ونفخ في جيب قميصها فحملت بعيسى بإذن الله.</p><p>لما وضعته أتت به قومها، فقالوا: يا مريم لقد جئت شيئاً فرياً. فأشارت إليه، فقال وهو في المهد: إني عبد الله آتاني الكتاب وجعلني نبياً.</p><p>آتاه الله المعجزات: يخلق من الطين كهيئة الطير فينفخ فيه فيكون طيراً بإذن الله، ويبرئ الأكمه والأبرص، ويحيي الموتى بإذن الله.</p><p>دعا الحواريين لنصرة دين الله، فآمنوا به. لكن بني إسرائيل كفروا به وحاولوا قتله، فرفعه الله إليه وطهره من الذين كفروا.</p><p>ينزل عيسى آخر الزمان حكماً عدلاً، فيكسر الصليب ويقتل الخنزير ويحكم بشريعة محمد ﷺ.</p>' },
+        
+        { id: 'muhammad', name: 'محمد ﷺ', title: 'خاتم الأنبياء', icon: 'fa-mosque', 
+          description: 'أشرف الخلق وسيد المرسلين، بعثه الله رحمة للعالمين، أكمل الله به الدين.',
+          story: '<p class="quran-verse" style="background: #2b4b3b; color: #ffd966; padding: 20px; border-radius: 20px; text-align: center; font-size: 24px; margin: 20px 0;">﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ ﴾</p><p>ولد محمد بن عبد الله في مكة عام الفيل. توفي أبوه قبل ولادته، وأمه آمنة توفيت وعمره 6 سنوات، فكفله جده عبد المطلب ثم عمه أبو طالب.</p><p>عرف بالصادق الأمين، تزوج خديجة بنت خويلد وعمره 25 سنة. كان يتعبد في غار حراء، فنزل عليه جبريل بقوله: اقرأ.</p><p>دعا سراً 3 سنوات ثم جهر بالدعوة، فآذاه المشركون. هاجر إلى المدينة بعد مؤامرة قتله، وبنى الدولة الإسلامية.</p><p>غزواته: بدر (انتصار المسلمين)، أحد (استشهاد حمزة)، الخندق (حفر الخندق)، فتح مكة (دخلها فاتحاً وعفا عن أهلها).</p><p>حجة الوداع: خطب خطبته العظيمة، ونزلت آية: اليوم أكملت لكم دينكم. توفي بعدها وعمره 63 سنة في المدينة.</p>' }
+    ];
+
+    // تحميل الكتب في الصفحة
+    function loadProphets() {
+        const container = document.getElementById('prophetsContainer');
+        if (!container) return;
+        
+        let html = '';
+        prophetsData.forEach((prophet, index) => {
+            html += `
+                <div class="book-card" onclick="openBook('${prophet.id}')" style="animation-delay: ${index * 0.05}s">
+                    <div class="book-cover"><i class="fas ${prophet.icon}"></i></div>
+                    <div class="book-info">
+                        <h5 class="book-title">${prophet.name}</h5>
+                        <span class="book-category">${prophet.title}</span>
+                        <p class="book-description">${prophet.description}</p>
+                        <div class="book-meta"><span><i class="fas fa-file-alt"></i> 5 صفحات</span></div>
+                        <button class="book-btn" onclick="event.stopPropagation(); openBook('${prophet.id}')"><i class="fas fa-book-open"></i> قراءة القصة</button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    }
+
+    // فتح القصة
+    function openBook(prophetId) {
+        const prophet = prophetsData.find(p => p.id === prophetId);
+        if (!prophet) return;
+        
+        document.getElementById('storyTitle').innerText = prophet.name;
+        document.getElementById('storyContent').innerHTML = prophet.story;
+        document.getElementById('storyModal').style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    // إغلاق القصة
+    function closeStoryModal() {
+        document.getElementById('storyModal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    // إغلاق عند النقر خارج المحتوى
+    window.onclick = function(event) {
+        const modal = document.getElementById('storyModal');
+        if (event.target === modal) {
+            closeStoryModal();
+        }
+    };
+
+    // تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', loadProphets);
+
+
+
+
+
+
+// تفعيل تأثير الظهور التدريجي للعناصر عند السكرول
+function setupScrollAnimation() {
+    const elements = document.querySelectorAll('.timeline-item, .dua-card, .fiqh-card, .tips-category, .book-card, .zekr-card');
+    
+    function checkScroll() {
+        elements.forEach(element => {
+            const position = element.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight - 100;
+            
+            if (position < screenPosition) {
+                element.classList.add('show');
+            }
+        });
+    }
+    
+    // شغلها أول مرة
+    setTimeout(checkScroll, 100);
+    
+    // شغلها عند السكرول
+    window.addEventListener('scroll', checkScroll);
+}
+
+// استدعي الدالة بعد تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+    setupScrollAnimation();
+});
+
+
+
+
+
+
+    </script>
+</body>
+</html>
